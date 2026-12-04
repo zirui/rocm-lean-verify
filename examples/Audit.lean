@@ -1,0 +1,23 @@
+import Checks
+#print axioms RocmLeanVerify.byte_owner
+#print axioms RocmLeanVerify.storage_read_bounds
+#print axioms RocmLeanVerify.producer_payload
+#print axioms RocmLeanVerify.ready_before_consume
+#print axioms RocmLeanVerify.published_before_consume
+#print axioms RocmLeanVerify.lockstep
+#print axioms Examples.published_payload
+#print axioms Examples.dense_output
+#print axioms Examples.exchange_checked
+#print axioms Examples.fragment_checked
+#print axioms Examples.overrun_rejected
+#print axioms Examples.misaligned_rejected
+#print axioms Examples.collision_rejected
+#print axioms Examples.wrong_source_rejected
+#print axioms Examples.wrong_gather_rejected
+#print axioms Examples.missing_wait_rejected
+#print axioms Examples.wrong_wait_rejected
+#print axioms Examples.missing_barrier_rejected
+#print axioms Examples.empty_storage_legal
+#print axioms Examples.empty_zero_width_rejected
+#print axioms Examples.empty_zero_alignment_rejected
+#print axioms Examples.zero_lane_rejected
