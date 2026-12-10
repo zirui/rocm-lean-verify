@@ -9,7 +9,8 @@ from elftools.elf.elffile import ELFFile
 
 def require(ok, message):
     if not ok:
-        sys.exit(f"unsupported: {message}")
+        print(f"unsupported: {message}", file=sys.stderr)
+        sys.exit(20)
 
 
 with open(sys.argv[1], "rb") as f:
@@ -39,6 +40,19 @@ with open(sys.argv[1], "rb") as f:
     # Freeze one reviewed dispatch ABI; the signed entry offset varies with linking.
     profile = bytes.fromhex('00000000000000001000000000000000') + bytes(24) + bytes.fromhex(
         '00000000000000004000af00840000000800000000000000')
+    mode = sys.argv[3] if len(sys.argv) == 4 else 'transfer'
+    if mode == 'exchange':
+        profile = bytes.fromhex('00480000000000001000000000000000') + bytes(28) + bytes.fromhex(
+            '020000004100af00881000000a00000000000000')
+        address, data = symbol('exchange_map', 'STT_OBJECT', 4)
+        require(len(data) == 128 * 12, 'exchange map size')
+        print('def tableAddr : Nat :=', address)
+        print('def tableWords : Array Nat := #[' + ','.join(map(str, struct.unpack('<384I', data))) + ']')
+    elif mode == 'mfma':
+        profile = profile[:44] + bytes([1]) + profile[45:]
+    else:
+        require(mode == 'transfer', 'profile')
+    print('def entryPC : Nat :=', pc)
     require(len(kd) == 64 and kd[:16] + bytes(8) + kd[24:] == profile, 'kernel descriptor')
     require(base + struct.unpack_from('<q', kd, 16)[0] == pc, 'descriptor entry')
     require(0 < len(code) <= 1024 and len(code) % 4 == 0, 'entry size')

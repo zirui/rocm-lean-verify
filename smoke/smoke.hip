@@ -70,21 +70,57 @@ int main(int argc, char **argv) {
     check("fragment", fragment_lanes,
           [](Packet *x, Packet *y) { fragment<<<1, fragment_lanes>>>(x, y); },
           [](unsigned i) { return 4*(i%16) + i/16; });
-    if (argc == 2) {
+    if (argc == 3) {
         // Dispatch the very same ELF file checked by Lean, not a recompiled kernel.
         hipModule_t module;
         hipFunction_t fn;
         HIP(hipModuleLoad(&module, argv[1]));
-        HIP(hipModuleGetFunction(&fn, module, "tile"));
-        struct Word { uint32_t words[1]; };
-        check<Word>("tile", 64, [&](Word *x, Word *y) {
+        const char *entry = argv[2];
+        HIP(hipModuleGetFunction(&fn, module, entry));
+        auto launch = [&](unsigned lanes, void *x, void *y) {
             void *buffer[] = {x, y};
             static_assert(sizeof(buffer) == 16);
             size_t size = sizeof(buffer);
             void *config[] = {HIP_LAUNCH_PARAM_BUFFER_POINTER, buffer,
                               HIP_LAUNCH_PARAM_BUFFER_SIZE, &size, HIP_LAUNCH_PARAM_END};
-            HIP(hipModuleLaunchKernel(fn, 1, 1, 1, 64, 1, 1, 0, nullptr, nullptr, config));
-        }, [](unsigned i) { return 32*(i/32) + (i+16)%32; });
+            HIP(hipModuleLaunchKernel(fn, 1, 1, 1, lanes, 1, 1, 0, nullptr, nullptr, config));
+        };
+        if (!std::strcmp(entry, "tile")) {
+            struct Word { uint32_t words[1]; };
+            check<Word>("tile", 64, [&](Word *x, Word *y) { launch(64,x,y); },
+                        [](unsigned i) { return 32*(i/32) + (i+16)%32; });
+        } else if (!std::strcmp(entry, "_Z8exchangePK6PacketPS_")) {
+            check("exchange-object", 128, [&](Packet *x, Packet *y) { launch(128,x,y); },
+                  [](unsigned i) { return i; });
+        } else if (!std::strcmp(entry, "mfma")) {
+            int8_t *x; int32_t *y;
+            HIP(hipMalloc(&x, 1056)); HIP(hipMalloc(&y, 1056));
+            for (unsigned seed : {17U, 31U}) {
+                uint32_t rng = seed;
+                auto next = [&]() { rng = rng*1664525U+1013904223U; return int(rng >> 24)-128; };
+                int8_t a[16][32], b[32][16];
+                std::vector<int8_t> packed(1056, 91), back(1056);
+                for (int r=0; r<16; ++r) for (int k=0; k<32; ++k) {
+                    int byte = 16 + (k/8*16+r)*8 + k%8;
+                    packed[byte] = a[r][k] = next();
+                    packed[512+byte] = b[k][r] = next();
+                }
+                std::vector<int32_t> expected(264, 0x51515151), got = expected;
+                for (int r=0; r<16; ++r) for (int c=0; c<16; ++c) {
+                    int sum = 0; for (int k=0; k<32; ++k) sum += int(a[r][k])*int(b[k][c]);
+                    int j = 4 + (r/4*16+c)*4 + r%4;
+                    expected[j] = sum; got[j] = ~sum;
+                }
+                HIP(hipMemcpy(x, packed.data(), 1056, hipMemcpyHostToDevice));
+                HIP(hipMemcpy(y, got.data(), 1056, hipMemcpyHostToDevice));
+                launch(64, x+16, y+4); HIP(hipDeviceSynchronize());
+                HIP(hipMemcpy(got.data(), y, 1056, hipMemcpyDeviceToHost));
+                HIP(hipMemcpy(back.data(), x, 1056, hipMemcpyDeviceToHost));
+                if (expected != got || packed != back) { std::fprintf(stderr,"MFMA mismatch seed=%u\n",seed); return 1; }
+            }
+            HIP(hipFree(x)); HIP(hipFree(y));
+            std::puts("PASS mfma 16x16x32 INT8 seeds=2 bitwise+guards+input");
+        } else return 2;
         HIP(hipModuleUnload(module));
     }
 }

@@ -5,28 +5,38 @@ aligned, disjoint allocations. v0 initially holds the local x ID; other VGPRs
 are undefined. Only instruction forms with an explicit rule are accepted. -/
 namespace RocmLeanVerify.Gfx950
 
+private def operand (pc : Nat) : Option (BitVec 32) → Except Nat (BitVec 32)
+  | some x => .ok x | none => .error pc
+
 /-- Evaluate address arithmetic on 32-bit VGPRs, then one waited dword copy.
 The suffix loads from input+v1 into v1 and stores v1 to output+v0. -/
-private def body (regs : Nat → Option (BitVec 32)) : List Nat → Option (Nat × Nat)
+private def body (pc : Nat) (regs : Nat → Option (BitVec 32)) : List Nat → Except Nat (Nat × Nat)
   | [0xbf8cc07f, 0xdc508000, 0x01000001, 0xbf8c0f70, 0xdc708000, 0x00020100, 0xbf810000] => do
-    return ((← regs 1).toNat, (← regs 0).toNat)
+    return ((← operand (pc+4) (regs 1)).toNat, (← operand (pc+16) (regs 0)).toNat)
+  | 0xbf8cc07f :: rest =>
+    let expected := [0xdc508000, 0x01000001, 0xbf8c0f70, 0xdc708000, 0x00020100, 0xbf810000]
+    let common := (rest.zip expected).takeWhile (fun (a,b) => a == b)
+    .error (pc + 4 + 4*common.length)
   | w :: rest => do
     -- VOP2 e32: opcode, vdst, vsrc1, inline unsigned constant (0..64).
     let k := w % 512
-    guard (128 ≤ k && k ≤ 192 && w / 0x20000 % 256 < 2)
-    let x ← regs (w / 512 % 256)
+    if !(128 ≤ k && k ≤ 192 && w / 0x20000 % 256 < 2) then throw pc
+    let x ← operand pc (regs (w / 512 % 256))
     let y ← match w / 0x2000000 with
-      | 21 => some (x ^^^ BitVec.ofNat 32 (k-128)) -- v_xor_b32
-      | 18 => some (x <<< ((k-128) % 32))         -- v_lshlrev_b32
-      | _ => none
-    body (fun r => if r = w / 0x20000 % 256 then some y else regs r) rest
-  | [] => none
+      | 21 => pure (x ^^^ BitVec.ofNat 32 (k-128)) -- v_xor_b32
+      | 18 => pure (x <<< ((k-128) % 32))         -- v_lshlrev_b32
+      | _ => throw pc
+    body (pc+4) (fun r => if r = w / 0x20000 % 256 then some y else regs r) rest
+  | [] => .error pc
 
 /-- The leading SMEM instruction reads both base pointers from kernarg+0 into s[0:3]. -/
-def offsets (code : List Nat) (localX : Nat) : Option (Nat × Nat) :=
+def decode (code : List Nat) (localX : Nat) : Except Nat (Nat × Nat) :=
   match code with
-  | 0xc00a0000 :: 0 :: rest => body (fun r => if r = 0 then some (.ofNat 32 localX) else none) rest
-  | _ => none
+  | 0xc00a0000 :: 0 :: rest => body 8 (fun r => if r = 0 then some (.ofNat 32 localX) else none) rest
+  | 0xc00a0000 :: _ => .error 4
+  | _ => .error 0
+
+def offsets (code : List Nat) (localX : Nat) := (decode code localX).toOption
 
 /-- One full wave, one initialized input tile and one dense output tile. -/
 abbrev Checked (code : List Nat) (source : Fin 64 → Nat) :=

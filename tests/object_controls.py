@@ -18,7 +18,10 @@ with tempfile.TemporaryDirectory() as tmp:
         obj.write_bytes(original.replace(word, struct.pack('<I', new)))
         out = root / name
         p = subprocess.run(['bash', check, out, obj], capture_output=True, text=True)
-        assert p.returncode and 'Tactic `decide` proved' in p.stdout + p.stderr, p
+        assert p.returncode == (21 if name == 'xor8' else 20), p
+        assert 'lane=0 pc=' in p.stderr, p
+        if name == 'xor8':
+            assert 'expectedBytes=(64, 0) actualBytes=(32, 0)' in p.stderr, p
         assert not (out / 'CPU.sha256').exists() and not (out / 'plans.hpp').exists()
         print(f'PASS rejected {name}')
     spec = root / 'Other.lean'

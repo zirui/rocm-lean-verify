@@ -2,8 +2,8 @@
 
 A Lean 4 verifier with two distinct proof targets on AMD GPUs:
 
-- **Code object:** check a narrow gfx950 wave64 global-to-global transfer fragment against an independent word-index specification. The proof consumes the actual entry's instruction words. The device test dispatches that same ELF.
-- **Plan:** check which writer supplied an LDS read and whether its write completed before the read. These proofs are about explicit Lean plans, not compiled LDS machine code.
+- **Code object:** check gfx950 ELF entry words for a wave64 global transfer, a two-wave LDS exchange, or a single-wave signed INT8 MFMA tile. The device tests dispatch the same ELF that was checked. These are narrow instruction profiles, not a general AMDGPU interpreter.
+- **Plan:** check which writer supplied an LDS read and whether its write completed before the read. Plans can be built-in Lean values or bounded JSON; a plan certificate alone does not verify compiled code.
 
 ## LDS plans
 
@@ -78,9 +78,42 @@ clang-offload-bundler --type=o --unbundle --targets=hipv4-amdgcn-amd-amdhsa--gfx
 bash check.sh rebuilt-result tile.co
 ```
 
-**What the proof says.** [`Gfx950.lean`](RocmLeanVerify/Gfx950.lean) decodes a kernarg load, a variable sequence of 32-bit immediate XOR/shift instructions on v0/v1, then a fixed waited global load/store and end sequence. Undefined register reads, unrecognized words, or trailing instructions do not match. [`object_checked` and `object_result`](examples/Transfer.lean) prove that all 64 lanes access the specified, aligned, in-bounds input word and their own output word. For arbitrary input and initial word memory, after all lanes' stores retire in **any** order, output word `i` equals the original input at `source i`, and words outside the tile are unchanged. The smoke kernel swaps two fragments per row; it is not a GEMM or a floating-point theorem.
+**Global transfer profile.** [`Gfx950.lean`](RocmLeanVerify/Gfx950.lean) decodes a kernarg load, a variable sequence of 32-bit immediate XOR/shift instructions on v0/v1, then a fixed waited global load/store and end sequence. Undefined register reads, unrecognized words, or trailing instructions do not match. [`object_checked` and `object_result`](examples/Transfer.lean) prove that all 64 lanes access the specified, aligned, in-bounds input word and their own output word. For arbitrary input and initial word memory, after all lanes' stores retire in **any** order, output word `i` equals the original input at `source i`, and words outside the tile are unchanged. The smoke kernel swaps two fragments per row; it is not a GEMM or a floating-point theorem.
 
 **Trust boundary.** The importer trusts `pyelftools` and a well-formed ROCm-linked ELF (not a security validator). It checks the target profile, reads the named symbols from loadable segments, rejects relocations, checks the 64-byte descriptor profile and resolves its entry back to the code symbol. The hardware interpretation of the supported encodings, loader and dispatch ABI are trusted; see the [AMD ISA documentation](https://gpuopen.com/amd-isa-documentation/) and [AMDGPU ABI](https://llvm.org/docs/AMDGPUUsage.html). The model assumes one `(64,1,1)` workgroup, all lanes active, v0 = local x, s[0:1] = kernarg, two disjoint aligned buffers of at least 256 bytes without base-address wrap or outside interference, and ordinary waited reads/retired stores. This is a final-memory theorem for that fragment, **not** a general GPU progress or scheduling theorem. Compiler output outside the fragment must not be reported as a wrong kernel.
+
+## Cross-wave and MFMA profiles
+
+```bash
+for p in exchange mfma; do
+  bash check.sh "cpu-$p" "tests/fixtures/$p.gfx950.co" "--$p"
+  bash smoke/run.sh "gpu-$p" "tests/fixtures/$p.gfx950.co" "--$p"  # optional
+done
+python3 tests/profile_controls.py
+```
+
+| One workgroup | What Lean checks | Hardware interpretation to review |
+|---|---|---|
+| `exchange`, 128 lanes | [Encoding blocks, table addresses and events](examples/ExchangeProfile.lean); [publication, packet dataflow and output/frame](examples/ExchangeResult.lean). Three GETPC/add/carry displacements must resolve to the imported read-only table columns. Check every register operand, table offset after masking, both spill pairs and dense output layout. Replay register/spill dataflow on either side of the barrier, scattering LDS packets in arbitrary writer order. | Dispatch packet and kernarg pointers in s[0:1]/s[2:3], packed local IDs, dimensions `(128,1,1)` and zero reserved dispatch bits, non-wrapping aligned 2048-byte buffers, 18432 bytes of LDS. Waits drain the named operations, the barrier synchronizes both waves, and ordered same-lane DS operations to the private slot forward its value (notably the first spill/reload has **no** intervening LGKM zero wait). |
+| `mfma`, 64 lanes | [Encoding, registers and B offset](examples/MfmaProfile.lean); [inverse fragment mapping and integer result](examples/MfmaResult.lean). For all packed signed-byte inputs every stored word at `4*(16*(row/4)+col)+row%4` represents the mathematical 32-term dot product; its magnitude is ≤524288, so there is no signed i32 overflow. Frame beyond the 256 output words is preserved. | Two independent aligned 1024-byte buffers, full wave, little-endian packed inputs; `v_mfma_i32_16x16x32_i8`, zero accumulator and modifiers, four i32s per lane, and the encoded dependency delay. The assumed MFMA lane/byte routing is in `slot`; the math spec does **not** assume a correct whole GEMM. |
+
+To rebuild these inputs, use the same `hipcc --genco` and unbundling commands as for `tile`, substituting `smoke/mfma.hip` or the `smoke.hip` snapshot from `bash check.sh NEW_DIR` (which places `plans.hpp` beside it). A different compiler can legitimately produce an unsupported instruction sequence.
+
+These proof profiles bind a complete supported encoding sequence, then apply **reviewed block semantics**. They do not prove an arbitrary LLVM lowering or derive the block summaries from a separately verified AMD ISA. Alternate equivalent encodings may be unsupported. `fragment` remains plan-only. See [VALIDATION.md](VALIDATION.md) for the independent device oracles and binary controls.
+
+**Progress and reuse.** [`Packets.lean`](RocmLeanVerify/Packets.lean) separates ordering on completed traces from progress. For a finite uniform straight-line event list and fixed participants, each wave tracks a PC and two outstanding counts. If a count is nonzero a retire step exists; otherwise a wave at the minimum PC can take its next instruction (all peers have reached/passed it if it is a barrier). Each one-wave step strictly reduces the group sum of `2*remaining + VM + LDS`. Thus a nonterminal group cannot be stuck or take unboundedly many counted steps. Transfer to hardware requires scheduling/retirement fairness: indefinite idle ticks are not steps. `premature_reuse` constructs a two-wave execution in which an old read is still pending when the other wave overwrites; `retired_before_reuse` proves that draining the read and crossing a barrier prevents it. This is not a liveness proof for divergent waves.
+
+## Bounded plan input and verdicts
+
+`bash check.sh NEW_DIR candidate.json --plan-exchange` (or `--plan-fragment`) checks a **data-only** candidate against the operator-selected frozen spec. JSON has exactly `rows` (128 or 64 `[source,put,get]` byte-offset triples) and `body` (at most 64 strings: `load`, `put`, `get`, `store`, `waitVM`, `waitLDS`, `barrier`). Positive certificates prove `Correct candidate expected`; this path never dispatches the candidate. [`tests/plan_controls.py`](tests/plan_controls.py) constructs valid reversed-slot layouts, wrong sources and unsupported operations.
+
+| Gate result | Meaning |
+|---|---|
+| 0, `CPU.sha256` | Certificate compiled by pinned Lean and axiom audit passed. |
+| 20, `unsupported` | Encoding, ABI, or plan grammar outside this profile. For code mismatches `pc` is the ELF address of the first differing **encoding word**, which can be an operand word. |
+| 21, `refuted` | Computed mismatch with the selected contract (lane, access PC/offsets where applicable), not necessarily a failure of every conceivable equivalent contract. A diagnostic is not a positive proof certificate. |
+| 22, `unknown` | No certificate established; do not infer an incorrect kernel. |
+| 124, `timeout`; other tool failures | No authorization. Inspect the failed stage rather than interpreting it as a counterexample. |
 
 ## LDS extraction and trust boundary
 
@@ -91,7 +124,6 @@ are not a proof of machine-code equivalence or floating-point correctness.
 
 ## TODO
 
-1. **Cross-wave code objects:** decode the actual LDS exchange's pointer arithmetic, table loads, vector/DS operations and waits. Prove that its byte effects and read-from relation refine `Storage`/`Published`, rather than matching a barrier mnemonic.
-2. **Execution and progress:** model active masks, per-wave outstanding events, visibility, barrier participation and store retirement. Distinguish completed-run results from absence of deadlock; state fairness assumptions. Add a two-epoch overwrite-before-retirement counterexample.
-3. **Usable diagnostics and ABI coverage:** separate unsupported code/ABI from a supported semantic counterexample (lane, PC, expected and observed address), timeout and tool failure. Extend only profiles with a reviewed ABI and positive/negative fixtures. Accept bounded LDS plans as data, not Lean code.
-4. **Numerical kernels:** first prove one MFMA fragment's lane/register layout, then tile accumulation and an explicit arithmetic contract (bitwise or bounded error). Multi-workgroup, tails and floating-point correctness are not currently covered.
+- Broaden the machine semantics beyond reviewed block profiles: derive the address and sync summaries from smaller instruction rules, track EXEC/divergence, nonzero waits and multiple workgroups; justify any new ABI/target independently.
+- Connect concrete hardware fairness and visibility assumptions to the abstract progress and phase model; extend retirement to overlapping software-pipelined buffers and differing wave roles.
+- Extend the integer microtile to a K-loop/epilogue or a floating-point kernel with an explicit rounding/error contract. No full production GEMM or attention theorem yet.

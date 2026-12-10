@@ -1,4 +1,10 @@
 import Checks
+import RocmLeanVerify.Packets
+#print axioms RocmLeanVerify.scatter_read
+#print axioms RocmLeanVerify.group_progress
+#print axioms RocmLeanVerify.group_decreases
+#print axioms RocmLeanVerify.premature_reuse
+#print axioms RocmLeanVerify.retired_before_reuse
 #print axioms RocmLeanVerify.Gfx950.run_checked
 #print axioms RocmLeanVerify.byte_owner
 #print axioms RocmLeanVerify.storage_read_bounds

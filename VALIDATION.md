@@ -1,6 +1,22 @@
 # MI355X validation
 
-## gfx950 code object — 2026-12-10 UTC
+## Two-wave exchange, MFMA and progress — 2026-12-10 UTC
+
+All three final runs went through login 007 to Crusoe compute 179, job 401888, MI355X GPU 7 (`0003:00:04.0`, `renderD184`), using the isolated device, compiler image and Lean binary described below. Before each launch we checked GPU utilization, VRAM and mapped KFD PIDs. A nonzero utilization snapshot stopped one attempted follow-up before dispatch; a later idle check succeeded. GPUs 0–5 were in use and not exposed to the test container.
+
+| Audited ELF (SHA-256) | Device observation, two seeds each | `GPU.sha256` digest |
+|---|---|---|
+| `exchange.gfx950.co` `d9ce7c0776910e929b28b52c49877e3306b097202f918b42f43d1f95394e5876` | 128 lanes × 16 bytes; dense identity, guards and input intact | `a5f8b50e17407ea477529acafae36f3eddf31fa140221d3aa4bd658a7725a58b` |
+| `mfma.gfx950.co` `fe01b333359c529f794d7fbd9bda7c9d5e22884a4d09dd8844f56b3731dc6a23` | 16×16×32 signed INT8; all **512 observed i32 results** over two launches matched CPU triple-loop GEMM; guards and input intact | `f6a08b230433c2a3bfb82838ab68c8fa72c95ea742d1f03f20b72f63c51e7e5f` |
+| `tile.gfx950.co` `067c97f2c43bc792acf97212d90079d37f6a171f94a5027e07e46d78dcfe0a11` | 64 lanes × 4 bytes; original swizzle regression | `f754c92e5425ae32035f824228939617497cc494355fcc160cfafbc5fdf2e0de` |
+
+`hipModuleLoad` read the copied, hashed ELF for each object run. The legacy HIP `exchange` and `fragment` smoke also passed alongside each. The exchange and MFMA gates each audited 32 declarations, tile 30; the axiom allowlist was **not** widened. `lake build` for the base, packet and diagnostic modules and a fresh legacy gate passed. The original exchange entry is 316 bytes with a separate 1536-byte table; recompiling the current harness gave a different whole-file hash but *identical imported entry words, addresses and table*, and the rebuilt ELF passed the proof. The MFMA entry is 64 bytes. The older `16x16x16i8` intrinsic failed gfx950 instruction selection; all reported MFMA results use the supported `16x16x32_i8` form instead.
+
+**Discriminating controls, CPU only:** changing exchange lane 0's aligned source from 1024 to 1008 refuted its plan binding (PC 9068); changing B's load offset 512→504 refuted the MFMA operand binding (PC 5660). Replacing the barrier, changing MFMA modifiers or storing a different register tuple was *unsupported*, not a numerical counterexample. Both JSON tasks accepted alternate reversed-slot plans, rejected wrong sources with a lane witness and rejected an unknown op. The original tile mutation suite passed. In separate disposable checker copies, a shortened real timeout returned 124, an unestablished certificate returned 22, and a mismatched checker executable returned 1; none produced an authorization manifest. No negative control ran on hardware.
+
+**Proof versus evidence:** the progress/reuse results quantify over the abstract fixed-participant model, not observed timings. `exchange_final` uses reviewed block effects and complete uniform executions; `exact_integer` uses the stated signed-byte MFMA lane routing, not a measured tolerance. Lane/register layouts can be cross-checked against [AMD's matrix instruction calculator](https://github.com/ROCm/amd_matrix_instruction_calculator/tree/94b1f16bf3a2c7089f0f3ec0b3eb303396a18776) for the same CDNA3 instruction form; the actual gfx950 check above is independent device evidence, not a proof of CDNA3/CDNA4 equivalence.
+
+## Initial gfx950 transfer code object — 2026-12-10 UTC
 
 On Crusoe login 007 / compute 179, GPU 7 (`0003:00:04.0`, `/dev/dri/renderD184`) showed zero use/VRAM and no mapped workload PID in repeated snapshots. Only its render device and `/dev/kfd` were passed to the test container. HIP reported exactly one AMD Instinct MI355X, `gfx950:sramecc+:xnack-`. No other workload was stopped. HIP 7.15.26333, AMD clang 23.0.0git `8f497e0992fb7513f7f78a6f6b6f1056c375e961`, image ID `725f5efc888c852740ad08ac6c6b1f7048b9a74b16cb40d0f5b746c5e6efe0d4`.
 
