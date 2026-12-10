@@ -1,4 +1,27 @@
-# MI355X validation — 2026-12-04 UTC
+# MI355X validation
+
+## gfx950 code object — 2026-12-10 UTC
+
+On Crusoe login 007 / compute 179, GPU 7 (`0003:00:04.0`, `/dev/dri/renderD184`) showed zero use/VRAM and no mapped workload PID in repeated snapshots. Only its render device and `/dev/kfd` were passed to the test container. HIP reported exactly one AMD Instinct MI355X, `gfx950:sramecc+:xnack-`. No other workload was stopped. HIP 7.15.26333, AMD clang 23.0.0git `8f497e0992fb7513f7f78a6f6b6f1056c375e961`, image ID `725f5efc888c852740ad08ac6c6b1f7048b9a74b16cb40d0f5b746c5e6efe0d4`.
+
+The [4368-byte fixture](tests/fixtures/tile.gfx950.co) was compiled from `smoke/tile.hip` and unbundled as described in the README. The imported `tile` symbol was 48 bytes / nine instructions. Pinned Linux Lean 4.24.0 checked the actual words, independent two-row spec, and final-memory theorem. The 25-declaration audit passed; `object_result` uses `propext` and `Quot.sound`. The harness loaded the copied ELF with `hipModuleLoad`, dispatched one wave and compared output, input and guards for both seeds. `exchange` and `fragment` remain **plan proofs plus smoke**, not ISA proofs.
+
+```text
+PASS exchange lanes=128 bytes=2048 seeds=2 bitwise+guards+input
+PASS fragment lanes=64 bytes=1024 seeds=2 bitwise+guards+input
+PASS tile lanes=64 bytes=256 seeds=2 bitwise+guards+input
+```
+
+| Artifact | SHA-256 |
+|---|---|
+| `kernel.co` (imported and dispatched; committed fixture) | `067c97f2c43bc792acf97212d90079d37f6a171f94a5027e07e46d78dcfe0a11` |
+| `CPU.sha256` | `b354828c0adca4f27f81290c152aca4fcb69025392d37b4dc55e6388fef52c0b` |
+| `GPU.sha256` | `447ea327f7100309b93ffda86fe5f38264893ec3ba5c6a5c1735224c50680577` |
+| `observations.log` | `4a82a62bb2648ed1b2557634c99c7dcb394c7b3280901e4fd7c92cfaada7027c` |
+
+`lake build` and the CPU-only legacy gate passed separately. The [CPU controls](tests/object_controls.py) changed only machine bytes: XOR 16 → 8 was a supported but wrong mapping (lane 0 would read word 8 instead of 16); VM wait → nop and store data v1 → v0 were unsupported sequences. All three failed the proof gate before header/manifest publication; **no mutant was dispatched**. The XOR-8 ELF passed the unchanged verifier against a second independently supplied spec. These checks do not validate every interpretation of the ISA or every ELF loader behavior.
+
+## Historical: plan validation — 2026-12-04 UTC
 
 **Result:** both checked plans passed a fresh hardware smoke. A clean copy of the release's proof sources, checker, emitter and HIP harness ran `lake build`, then `bash smoke/run.sh /tmp/observed`. The gate built fresh proof objects, audited 22 named declarations, and only then generated `plans.hpp`, compiled for `gfx950` and launched the two kernels. This report and its README link were added after the run; no tested code changed.
 

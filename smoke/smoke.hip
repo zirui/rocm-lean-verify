@@ -13,16 +13,16 @@ static_assert(sizeof(Packet) == 16);
     std::fprintf(stderr, "%s: %s\n", #call, hipGetErrorString(e)); std::exit(1); } } while (0)
 
 // The CPU oracle works from the output contract, not the generated address tables.
-template<class Launch, class Source>
+template<class T = Packet, class Launch, class Source>
 static void check(const char *name, unsigned lanes, Launch launch, Source source) {
-    std::vector<Packet> input(lanes + 2), expected(lanes + 2), got(lanes + 2);
-    Packet *x, *y;
-    const size_t bytes = input.size() * sizeof(Packet);
+    std::vector<T> input(lanes + 2), expected(lanes + 2), got(lanes + 2);
+    T *x, *y;
+    const size_t bytes = input.size() * sizeof(T);
     HIP(hipMalloc(&x, bytes));
     HIP(hipMalloc(&y, bytes));
     for (uint32_t seed : {0U, 0x9e3779b9U}) {
         for (unsigned i = 0; i < input.size(); ++i)
-            for (unsigned j = 0; j < 4; ++j)
+            for (unsigned j = 0; j < sizeof(T)/sizeof(uint32_t); ++j)
                 input[i].words[j] = (4*i+j)*0x85ebca6bU ^ seed;
         std::memset(expected.data(), 0xa5, bytes);
         for (unsigned i = 0; i < lanes; ++i) expected[1+i] = input[1+source(i)];
@@ -36,7 +36,7 @@ static void check(const char *name, unsigned lanes, Launch launch, Source source
         HIP(hipDeviceSynchronize());
         HIP(hipMemcpy(got.data(), y, bytes, hipMemcpyDeviceToHost));
         for (unsigned i = 0; i < got.size(); ++i)
-            if (std::memcmp(&got[i], &expected[i], sizeof(Packet)) != 0) {
+            if (std::memcmp(&got[i], &expected[i], sizeof(T)) != 0) {
                 std::fprintf(stderr, "%s seed=%u output mismatch at guarded vector %u\n", name, seed, i);
                 std::exit(1);
             }
@@ -46,10 +46,10 @@ static void check(const char *name, unsigned lanes, Launch launch, Source source
         }
     }
     HIP(hipFree(x)); HIP(hipFree(y));
-    std::printf("PASS %s lanes=%u bytes=%u seeds=2 bitwise+guards+input\n", name, lanes, 16*lanes);
+    std::printf("PASS %s lanes=%u bytes=%zu seeds=2 bitwise+guards+input\n", name, lanes, sizeof(T)*lanes);
 }
 
-int main() {
+int main(int argc, char **argv) {
     int count;
     HIP(hipGetDeviceCount(&count));
     if (count != 1) { std::fprintf(stderr, "Require exactly one visible MI355X\n"); return 2; }
@@ -70,4 +70,21 @@ int main() {
     check("fragment", fragment_lanes,
           [](Packet *x, Packet *y) { fragment<<<1, fragment_lanes>>>(x, y); },
           [](unsigned i) { return 4*(i%16) + i/16; });
+    if (argc == 2) {
+        // Dispatch the very same ELF file checked by Lean, not a recompiled kernel.
+        hipModule_t module;
+        hipFunction_t fn;
+        HIP(hipModuleLoad(&module, argv[1]));
+        HIP(hipModuleGetFunction(&fn, module, "tile"));
+        struct Word { uint32_t words[1]; };
+        check<Word>("tile", 64, [&](Word *x, Word *y) {
+            void *buffer[] = {x, y};
+            static_assert(sizeof(buffer) == 16);
+            size_t size = sizeof(buffer);
+            void *config[] = {HIP_LAUNCH_PARAM_BUFFER_POINTER, buffer,
+                              HIP_LAUNCH_PARAM_BUFFER_SIZE, &size, HIP_LAUNCH_PARAM_END};
+            HIP(hipModuleLaunchKernel(fn, 1, 1, 1, 64, 1, 1, 0, nullptr, nullptr, config));
+        }, [](unsigned i) { return 32*(i/32) + (i+16)%32; });
+        HIP(hipModuleUnload(module));
+    }
 }

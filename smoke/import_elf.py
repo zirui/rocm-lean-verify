@@ -1,0 +1,46 @@
+"""Trusted importer for ROCm-produced ELF files (not a hostile ELF validator).
+Read the actual loadable bytes; emit only integer literals as Lean data.
+"""
+import struct
+import sys
+
+from elftools.elf.elffile import ELFFile
+
+
+def require(ok, message):
+    if not ok:
+        sys.exit(f"unsupported: {message}")
+
+
+with open(sys.argv[1], "rb") as f:
+    require(f.read(9) == b"\x7fELF\x02\x01\x01\x40\x04", "expected AMDHSA ELF64 v6")
+    elf = ELFFile(f)
+    require(elf['e_type'] == 'ET_DYN' and elf['e_machine'] == 'EM_AMDGPU'
+            and elf['e_flags'] == 0x54f, "expected gfx950 target profile")
+    require(not any(s['sh_type'] in ('SHT_RELA', 'SHT_REL') for s in elf.iter_sections()),
+            "relocations")
+
+    def symbol(name, kind, flags):
+        hits = elf.get_section_by_name('.dynsym').get_symbol_by_name(name) or []
+        require(len(hits) == 1 and hits[0]['st_info']['type'] == kind, name)
+        addr, size = hits[0]['st_value'], hits[0]['st_size']
+        segments = [s for s in elf.iter_segments() if s['p_type'] == 'PT_LOAD'
+                    and s['p_vaddr'] <= addr and addr + size <= s['p_vaddr'] + s['p_filesz']]
+        require(len(segments) == 1 and segments[0]['p_flags'] == flags, name + ' segment')
+        s = segments[0]
+        f.seek(s['p_offset'] + addr - s['p_vaddr'])
+        data = f.read(size)
+        require(len(data) == size, name + ' truncated')
+        return addr, data
+
+    name = sys.argv[2]
+    pc, code = symbol(name, 'STT_FUNC', 5)
+    base, kd = symbol(name + '.kd', 'STT_OBJECT', 4)
+    # Freeze one reviewed dispatch ABI; the signed entry offset varies with linking.
+    profile = bytes.fromhex('00000000000000001000000000000000') + bytes(24) + bytes.fromhex(
+        '00000000000000004000af00840000000800000000000000')
+    require(len(kd) == 64 and kd[:16] + bytes(8) + kd[24:] == profile, 'kernel descriptor')
+    require(base + struct.unpack_from('<q', kd, 16)[0] == pc, 'descriptor entry')
+    require(0 < len(code) <= 1024 and len(code) % 4 == 0, 'entry size')
+    words = struct.unpack(f'<{len(code)//4}I', code)
+    print('def objectWords : List Nat := [' + ', '.join(map(hex, words)) + ']')

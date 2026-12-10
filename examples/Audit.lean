@@ -1,4 +1,5 @@
 import Checks
+#print axioms RocmLeanVerify.Gfx950.run_checked
 #print axioms RocmLeanVerify.byte_owner
 #print axioms RocmLeanVerify.storage_read_bounds
 #print axioms RocmLeanVerify.producer_payload

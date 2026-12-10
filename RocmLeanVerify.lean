@@ -1,4 +1,4 @@
-import Std
+import RocmLeanVerify.Gfx950
 import Lean.Elab.Tactic.Omega
 
 namespace RocmLeanVerify
