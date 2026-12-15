@@ -1,6 +1,7 @@
 """Trusted importer for ROCm-produced ELF files (not a hostile ELF validator).
 Read the actual loadable bytes; emit only integer literals as Lean data.
 """
+import hashlib
 import struct
 import sys
 
@@ -48,6 +49,24 @@ with open(sys.argv[1], "rb") as f:
         require(len(data) == 128 * 12, 'exchange map size')
         print('def tableAddr : Nat :=', address)
         print('def tableWords : Array Nat := #[' + ','.join(map(str, struct.unpack('<384I', data))) + ']')
+    elif mode == 'primus-b128':
+        # Advisory Bytes16 profile: freeze every entry bit except the row stride
+        # and scratch base literals. Never emit authorization for this mode.
+        require(len(code) == 696 and len(kd) == 64, 'Bytes16 profile size')
+        stride = int.from_bytes(code[0xf0:0xf2], 'little')
+        scratch = int.from_bytes(code[0x88:0x8c], 'little')
+        masked = code[:0x88] + bytes(4) + code[0x8c:0xf0] + bytes(2) + code[0xf2:]
+        require(hashlib.sha256(masked).hexdigest() ==
+                '0167271328175d2a75bdc20bb45ecac33fde53c2ccd7eeaec86b4f6f868d1a62', 'Bytes16 entry shape')
+        require(256 <= stride < 32768 and stride % 16 == 0 and scratch == 16*stride,
+                'Bytes16 aligned pitch and spill base')
+        require(kd[4:16] == bytes.fromhex('000000002001000000000000') and
+                kd[24:] == bytes(20) + bytes.fromhex('03000000c100af00881300000a00000000000000'),
+                'Bytes16 dispatch ABI')
+        require(int.from_bytes(kd[:4], 'little') == scratch + 4096 <= 160*1024 and
+                base + struct.unpack_from('<q', kd, 16)[0] == pc, 'Bytes16 LDS extent/entry')
+        print(pc, stride // 16)
+        sys.exit(0)
     elif mode == 'mfma':
         profile = profile[:44] + bytes([1]) + profile[45:]
     else:

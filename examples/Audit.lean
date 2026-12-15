@@ -16,6 +16,8 @@ import RocmLeanVerify.Packets
 #print axioms Examples.dense_output
 #print axioms Examples.exchange_checked
 #print axioms Examples.fragment_checked
+#print axioms Examples.swizzled_checked
+#print axioms Examples.one_sided_rejected
 #print axioms Examples.overrun_rejected
 #print axioms Examples.misaligned_rejected
 #print axioms Examples.collision_rejected

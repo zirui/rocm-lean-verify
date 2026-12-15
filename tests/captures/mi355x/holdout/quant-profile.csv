@@ -1,0 +1,45 @@
+"Correlation_Id","Dispatch_Id","Agent_Id","Queue_Id","Process_Id","Thread_Id","Grid_Size","Kernel_Id","Kernel_Name","Workgroup_Size","LDS_Block_Size","Scratch_Size","VGPR_Count","Accum_VGPR_Count","SGPR_Count","Counter_Name","Counter_Value","Start_Timestamp","End_Timestamp"
+1,1,"Agent 9",1,19970,19970,512,25,"__amd_rocclr_copyBuffer",512,0,0,8,0,32,"SQ_INSTS_LDS",0.00000000e+00,44507776732375,44507776735015
+1,1,"Agent 9",1,19970,19970,512,25,"__amd_rocclr_copyBuffer",512,0,0,8,0,32,"SQ_LDS_BANK_CONFLICT",0.00000000e+00,44507776732375,44507776735015
+2,2,"Agent 9",1,19970,19970,512,25,"__amd_rocclr_copyBuffer",512,0,0,8,0,32,"SQ_INSTS_LDS",0.00000000e+00,44507805343205,44507805346325
+2,2,"Agent 9",1,19970,19970,512,25,"__amd_rocclr_copyBuffer",512,0,0,8,0,32,"SQ_LDS_BANK_CONFLICT",0.00000000e+00,44507805343205,44507805346325
+3,3,"Agent 9",1,19970,19970,512,25,"__amd_rocclr_copyBuffer",512,0,0,8,0,32,"SQ_INSTS_LDS",0.00000000e+00,44507805508727,44507805511567
+3,3,"Agent 9",1,19970,19970,512,25,"__amd_rocclr_copyBuffer",512,0,0,8,0,32,"SQ_LDS_BANK_CONFLICT",0.00000000e+00,44507805508727,44507805511567
+4,4,"Agent 9",1,19970,19970,2048,9,"void primus_turbo::(anonymous namespace)::quantize_mxfp6_kernel<hip_bfloat16, true, true, 128, (primus_turbo::MXFP6Prologue)0, false>(hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16 const*, unsigned char*, unsigned char*, unsigned char*, unsigned char*, float*, int, int, int, int)",256,16384,0,32,0,32,"SQ_INSTS_LDS",1280.000000,44507805683608,44507805688688
+4,4,"Agent 9",1,19970,19970,2048,9,"void primus_turbo::(anonymous namespace)::quantize_mxfp6_kernel<hip_bfloat16, true, true, 128, (primus_turbo::MXFP6Prologue)0, false>(hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16 const*, unsigned char*, unsigned char*, unsigned char*, unsigned char*, float*, int, int, int, int)",256,16384,0,32,0,32,"SQ_LDS_BANK_CONFLICT",3584.000000,44507805683608,44507805688688
+5,5,"Agent 9",1,19970,19970,512,25,"__amd_rocclr_copyBuffer",512,0,0,8,0,32,"SQ_INSTS_LDS",0.00000000e+00,44507805852170,44507805854290
+5,5,"Agent 9",1,19970,19970,512,25,"__amd_rocclr_copyBuffer",512,0,0,8,0,32,"SQ_LDS_BANK_CONFLICT",0.00000000e+00,44507805852170,44507805854290
+6,6,"Agent 9",1,19970,19970,512,25,"__amd_rocclr_copyBuffer",512,0,0,8,0,32,"SQ_INSTS_LDS",0.00000000e+00,44507805941011,44507805943131
+6,6,"Agent 9",1,19970,19970,512,25,"__amd_rocclr_copyBuffer",512,0,0,8,0,32,"SQ_LDS_BANK_CONFLICT",0.00000000e+00,44507805941011,44507805943131
+7,7,"Agent 9",1,19970,19970,1024,25,"__amd_rocclr_copyBuffer",512,0,0,8,0,32,"SQ_INSTS_LDS",0.00000000e+00,44507807208482,44507807211202
+7,7,"Agent 9",1,19970,19970,1024,25,"__amd_rocclr_copyBuffer",512,0,0,8,0,32,"SQ_LDS_BANK_CONFLICT",0.00000000e+00,44507807208482,44507807211202
+8,8,"Agent 9",1,19970,19970,512,25,"__amd_rocclr_copyBuffer",512,0,0,8,0,32,"SQ_INSTS_LDS",0.00000000e+00,44507807288922,44507807291802
+8,8,"Agent 9",1,19970,19970,512,25,"__amd_rocclr_copyBuffer",512,0,0,8,0,32,"SQ_LDS_BANK_CONFLICT",0.00000000e+00,44507807288922,44507807291802
+9,9,"Agent 9",1,19970,19970,512,25,"__amd_rocclr_copyBuffer",512,0,0,8,0,32,"SQ_INSTS_LDS",0.00000000e+00,44507807372563,44507807375243
+9,9,"Agent 9",1,19970,19970,512,25,"__amd_rocclr_copyBuffer",512,0,0,8,0,32,"SQ_LDS_BANK_CONFLICT",0.00000000e+00,44507807372563,44507807375243
+10,10,"Agent 9",1,19970,19970,2048,9,"void primus_turbo::(anonymous namespace)::quantize_mxfp6_kernel<hip_bfloat16, true, true, 128, (primus_turbo::MXFP6Prologue)0, false>(hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16 const*, unsigned char*, unsigned char*, unsigned char*, unsigned char*, float*, int, int, int, int)",256,16384,0,32,0,32,"SQ_INSTS_LDS",1264.000000,44507807429084,44507807433964
+10,10,"Agent 9",1,19970,19970,2048,9,"void primus_turbo::(anonymous namespace)::quantize_mxfp6_kernel<hip_bfloat16, true, true, 128, (primus_turbo::MXFP6Prologue)0, false>(hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16 const*, unsigned char*, unsigned char*, unsigned char*, unsigned char*, float*, int, int, int, int)",256,16384,0,32,0,32,"SQ_LDS_BANK_CONFLICT",3584.000000,44507807429084,44507807433964
+11,11,"Agent 9",1,19970,19970,512,25,"__amd_rocclr_copyBuffer",512,0,0,8,0,32,"SQ_INSTS_LDS",0.00000000e+00,44507807526605,44507807528685
+11,11,"Agent 9",1,19970,19970,512,25,"__amd_rocclr_copyBuffer",512,0,0,8,0,32,"SQ_LDS_BANK_CONFLICT",0.00000000e+00,44507807526605,44507807528685
+12,12,"Agent 9",1,19970,19970,512,25,"__amd_rocclr_copyBuffer",512,0,0,8,0,32,"SQ_INSTS_LDS",0.00000000e+00,44507807610325,44507807612285
+12,12,"Agent 9",1,19970,19970,512,25,"__amd_rocclr_copyBuffer",512,0,0,8,0,32,"SQ_LDS_BANK_CONFLICT",0.00000000e+00,44507807610325,44507807612285
+13,13,"Agent 9",1,19970,19970,512,25,"__amd_rocclr_copyBuffer",512,0,0,8,0,32,"SQ_INSTS_LDS",0.00000000e+00,44507808603144,44507808606784
+13,13,"Agent 9",1,19970,19970,512,25,"__amd_rocclr_copyBuffer",512,0,0,8,0,32,"SQ_LDS_BANK_CONFLICT",0.00000000e+00,44507808603144,44507808606784
+14,14,"Agent 9",1,19970,19970,512,25,"__amd_rocclr_copyBuffer",512,0,0,8,0,32,"SQ_INSTS_LDS",0.00000000e+00,44507808684185,44507808687185
+14,14,"Agent 9",1,19970,19970,512,25,"__amd_rocclr_copyBuffer",512,0,0,8,0,32,"SQ_LDS_BANK_CONFLICT",0.00000000e+00,44507808684185,44507808687185
+15,15,"Agent 9",1,19970,19970,2048,9,"void primus_turbo::(anonymous namespace)::quantize_mxfp6_kernel<hip_bfloat16, true, true, 128, (primus_turbo::MXFP6Prologue)0, false>(hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16 const*, unsigned char*, unsigned char*, unsigned char*, unsigned char*, float*, int, int, int, int)",256,16384,0,32,0,32,"SQ_INSTS_LDS",1264.000000,44507808740745,44507808746545
+15,15,"Agent 9",1,19970,19970,2048,9,"void primus_turbo::(anonymous namespace)::quantize_mxfp6_kernel<hip_bfloat16, true, true, 128, (primus_turbo::MXFP6Prologue)0, false>(hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16 const*, unsigned char*, unsigned char*, unsigned char*, unsigned char*, float*, int, int, int, int)",256,16384,0,32,0,32,"SQ_LDS_BANK_CONFLICT",3584.000000,44507808740745,44507808746545
+16,16,"Agent 9",1,19970,19970,512,25,"__amd_rocclr_copyBuffer",512,0,0,8,0,32,"SQ_INSTS_LDS",0.00000000e+00,44507808838946,44507808840986
+16,16,"Agent 9",1,19970,19970,512,25,"__amd_rocclr_copyBuffer",512,0,0,8,0,32,"SQ_LDS_BANK_CONFLICT",0.00000000e+00,44507808838946,44507808840986
+17,17,"Agent 9",1,19970,19970,512,25,"__amd_rocclr_copyBuffer",512,0,0,8,0,32,"SQ_INSTS_LDS",0.00000000e+00,44507808926227,44507808928347
+17,17,"Agent 9",1,19970,19970,512,25,"__amd_rocclr_copyBuffer",512,0,0,8,0,32,"SQ_LDS_BANK_CONFLICT",0.00000000e+00,44507808926227,44507808928347
+18,18,"Agent 9",1,19970,19970,1024,25,"__amd_rocclr_copyBuffer",512,0,0,8,0,32,"SQ_INSTS_LDS",0.00000000e+00,44507810022086,44507810025046
+18,18,"Agent 9",1,19970,19970,1024,25,"__amd_rocclr_copyBuffer",512,0,0,8,0,32,"SQ_LDS_BANK_CONFLICT",0.00000000e+00,44507810022086,44507810025046
+19,19,"Agent 9",1,19970,19970,1024,25,"__amd_rocclr_copyBuffer",512,0,0,8,0,32,"SQ_INSTS_LDS",0.00000000e+00,44507810106567,44507810109567
+19,19,"Agent 9",1,19970,19970,1024,25,"__amd_rocclr_copyBuffer",512,0,0,8,0,32,"SQ_LDS_BANK_CONFLICT",0.00000000e+00,44507810106567,44507810109567
+20,20,"Agent 9",1,19970,19970,8192,9,"void primus_turbo::(anonymous namespace)::quantize_mxfp6_kernel<hip_bfloat16, true, true, 128, (primus_turbo::MXFP6Prologue)0, false>(hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16 const*, unsigned char*, unsigned char*, unsigned char*, unsigned char*, float*, int, int, int, int)",256,16384,0,32,0,32,"SQ_INSTS_LDS",4992.000000,44507810165248,44507810171088
+20,20,"Agent 9",1,19970,19970,8192,9,"void primus_turbo::(anonymous namespace)::quantize_mxfp6_kernel<hip_bfloat16, true, true, 128, (primus_turbo::MXFP6Prologue)0, false>(hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16 const*, unsigned char*, unsigned char*, unsigned char*, unsigned char*, float*, int, int, int, int)",256,16384,0,32,0,32,"SQ_LDS_BANK_CONFLICT",14336.000000,44507810165248,44507810171088
+21,21,"Agent 9",1,19970,19970,1024,25,"__amd_rocclr_copyBuffer",512,0,0,8,0,32,"SQ_INSTS_LDS",0.00000000e+00,44507810279209,44507810281409
+21,21,"Agent 9",1,19970,19970,1024,25,"__amd_rocclr_copyBuffer",512,0,0,8,0,32,"SQ_LDS_BANK_CONFLICT",0.00000000e+00,44507810279209,44507810281409
+22,22,"Agent 9",1,19970,19970,1024,25,"__amd_rocclr_copyBuffer",512,0,0,8,0,32,"SQ_INSTS_LDS",0.00000000e+00,44507810382090,44507810384210
+22,22,"Agent 9",1,19970,19970,1024,25,"__amd_rocclr_copyBuffer",512,0,0,8,0,32,"SQ_LDS_BANK_CONFLICT",0.00000000e+00,44507810382090,44507810384210

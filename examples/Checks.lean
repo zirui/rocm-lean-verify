@@ -72,4 +72,21 @@ theorem empty_zero_alignment_rejected : ¬emptyStorage 8 0 := by decide
 theorem zero_lane_rejected (p : Plan 0) (spec : Fin 0 → Nat) : ¬Correct p spec :=
   fun h => Nat.lt_irrefl 0 h.1
 
+private def swz (bytes : Nat) := let s := bytes / 16; 16 * (s ^^^ (s / 16))
+
+def swizzled : Plan 64 := { fragment with
+  putAt := swz ∘ fragment.putAt, getAt := swz ∘ fragment.getAt }
+
+theorem swizzled_checked : Correct swizzled transposeSource := by
+  refine ⟨fragment_checked.1, fragment_checked.2.1, ⟨?_, ?_⟩, fragment_checked.2.2.2⟩
+  · decide +kernel
+  · intro r
+    obtain ⟨w, addr, payload⟩ := fragment_checked.2.2.1.2 r
+    exact ⟨w, congrArg swz addr, payload⟩
+
+theorem one_sided_rejected : ¬Correct {fragment with putAt := swizzled.putAt} transposeSource := by
+  intro h
+  have bad := producer_payload h.2.2.1 17 4 (by decide)
+  exact (by decide : 16*17 ≠ 16*16) bad
+
 end Examples

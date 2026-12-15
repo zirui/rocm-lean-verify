@@ -1,0 +1,9 @@
+"Correlation_Id","Dispatch_Id","Agent_Id","Queue_Id","Process_Id","Thread_Id","Grid_Size","Kernel_Id","Kernel_Name","Workgroup_Size","LDS_Block_Size","Scratch_Size","VGPR_Count","Accum_VGPR_Count","SGPR_Count","Counter_Name","Counter_Value","Start_Timestamp","End_Timestamp"
+1,1,"Agent 9",1,15979,15979,512,7,"__amd_rocclr_copyBuffer",512,0,0,8,0,32,"SQ_INSTS_LDS",0.00000000e+00,42443572770276,42443572772676
+1,1,"Agent 9",1,15979,15979,512,7,"__amd_rocclr_copyBuffer",512,0,0,8,0,32,"SQ_LDS_BANK_CONFLICT",0.00000000e+00,42443572770276,42443572772676
+2,2,"Agent 9",1,15979,15979,256,10,"__amd_rocclr_fillBufferAligned",256,0,0,8,0,48,"SQ_INSTS_LDS",0.00000000e+00,42443572874594,42443572876154
+2,2,"Agent 9",1,15979,15979,256,10,"__amd_rocclr_fillBufferAligned",256,0,0,8,0,48,"SQ_LDS_BANK_CONFLICT",0.00000000e+00,42443572874594,42443572876154
+3,3,"Agent 9",1,15979,15979,256,11,"void primus_turbo::(anonymous namespace)::transpose_2d_kernel<primus_turbo::(anonymous namespace)::Bytes16, 16, false>(primus_turbo::(anonymous namespace)::Bytes16 const*, primus_turbo::(anonymous namespace)::Bytes16*, int, int, long)",256,9216,0,8,0,32,"SQ_INSTS_LDS",12.000000,42443574318314,42443574321394
+3,3,"Agent 9",1,15979,15979,256,11,"void primus_turbo::(anonymous namespace)::transpose_2d_kernel<primus_turbo::(anonymous namespace)::Bytes16, 16, false>(primus_turbo::(anonymous namespace)::Bytes16 const*, primus_turbo::(anonymous namespace)::Bytes16*, int, int, long)",256,9216,0,8,0,32,"SQ_LDS_BANK_CONFLICT",16.000000,42443574318314,42443574321394
+4,4,"Agent 9",1,15979,15979,512,7,"__amd_rocclr_copyBuffer",512,0,0,8,0,32,"SQ_INSTS_LDS",0.00000000e+00,42443574394993,42443574396673
+4,4,"Agent 9",1,15979,15979,512,7,"__amd_rocclr_copyBuffer",512,0,0,8,0,32,"SQ_LDS_BANK_CONFLICT",0.00000000e+00,42443574394993,42443574396673

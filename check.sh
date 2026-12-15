@@ -39,7 +39,7 @@ echo "8fadc3ed92cc9decb94c96ee9c0876e91e03a3a5e69138f32114f02789e2766c  $lean" |
 "$lean" --version | tee version.txt
 grep -Fq 'version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b,' version.txt
 flags=(-j1 -M2048 -DwarningAsError=true)
-modules=(RocmLeanVerify/Gfx950 RocmLeanVerify RocmLeanVerify/Packets RocmLeanVerify/Diagnostic Plans Checks)
+modules=(RocmLeanVerify/Gfx950 RocmLeanVerify/Lds RocmLeanVerify RocmLeanVerify/Packets RocmLeanVerify/Diagnostic Plans Checks)
 if [[ $# -ge 2 ]]; then
     if [[ $mode = plan ]]; then
         timeout 120 python3 import_plan.py candidate.json "$task" > PlanData.lean

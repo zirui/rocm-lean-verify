@@ -1,0 +1,2 @@
+pre-counter candidates: MXFP6 full vs partial valid 32-aligned tiles, row/col wrong or stale payload; turbo MXFP8 operand b128 suspected repeated bank pressure (not yet established hotspot); transpose larger shape +2 vs +4 stalls may be hidden. Development entry transpose, held-out turbo GEMM.
+Before GEMM GPU run: check 32-bit SRD extent at M*K = 4GiB against just below, all-one output must be K.

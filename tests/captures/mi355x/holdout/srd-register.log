@@ -1,0 +1,4 @@
+=> 0x7ffff5f85f64 <_ZN12primus_turbo5turbo51turbo_gemm_mxfp8_256x256x128_16x16x128_4wave_kernelINS_13float8_e4m3_tES2_6__halffEEvPKT_PKT0_PKjSB_PT1_jjj+868>:	buffer_load_dwordx4 v8, s[0:3], s24 offen lds
+s2             0x0                 0
+exec           0xffffffffffffffff  18446744073709551615
+M=524288 N=16 K=8192 mismatch=4096/8388608 first=0 last=4095 C[0]=0 expected=8192

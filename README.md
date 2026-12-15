@@ -122,6 +122,22 @@ The smoke reruns the proofs. A [trusted emitter](smoke/Emit.lean) takes the same
 plans and their proofs and generates HIP. [Observed bitwise results](VALIDATION.md)
 are not a proof of machine-code equivalence or floating-point correctness.
 
+## Advisory LDS bank analysis (not an authorization gate)
+
+[`b128Excess`](RocmLeanVerify/Lds.lean) takes **64 aligned 16-byte slot indices** for a single DS read/write. It implements the [TileCert CDNA4 half-wave model](https://github.com/djsaunde/tilecert/blob/9d410a0/TileCert/Hardware/AmdLdsModel.lean) for b128 only; no TileCert dependency. Do not use it for masked waves, other widths, atomics or timing. `Checks.lean` proves that swizzling both sides of `fragment` preserves its original transpose contract and that a write-only swizzle fails. **Zero model excess is not a hardware guarantee**: see the [MI355X counterexamples](VALIDATION.md#lds-bank-model-on-production-code).
+
+```bash
+bash check.sh cpu                               # LEAN_BIN as above, fresh directory
+LEAN_PATH="$PWD/cpu" "$LEAN_BIN" --run examples/LdsReport.lean
+bash check.sh cpu-ex tests/fixtures/exchange.gfx950.co --exchange
+LEAN_PATH="$PWD/cpu-ex" "$LEAN_BIN" examples/ExchangeLds.lean
+OBJDUMP=/opt/rocm/llvm/bin/llvm-objdump bash examples/scan_lds.sh transpose.hsaco cpu
+```
+
+`scan_lds.sh ELF` inventories static `ds_*` sites via LLVM, not executions. The optional `cpu` argument evaluates a narrow performance profile: the Primus-Turbo Bytes16 transpose with `(M,N,batch)=(16,16,1)` and a `(256,1,1)` block. The importer checks a normalized fingerprint of the complete entry and extracts the two layout literals, rather than guessing addresses from a mnemonic or recognizing a file name. A changed register/opcode or missing symbol is unsupported (20); the other entries are inventory only. Neither this report nor its hardware smoke proves Primus kernel correctness. The separate exchange report uses its existing ELF certificate and prints each actual spill/stage site and wave.
+
+A [follow-up discovery scan](SCAN.md) uses live wave addresses without new kernel fingerprints. It records a **4 GiB raw-buffer extent correctness defect** in Primus-Turbo MXFP8 GEMM, an MXFP6 bank-conflict candidate, and a transpose rewrite whose counter improvement did not translate into a material latency win.
+
 ## TODO
 
 - Broaden the machine semantics beyond reviewed block profiles: derive the address and sync summaries from smaller instruction rules, track EXEC/divergence, nonzero waits and multiple workgroups; justify any new ABI/target independently.

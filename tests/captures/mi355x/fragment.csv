@@ -1,0 +1,19 @@
+"Correlation_Id","Dispatch_Id","Agent_Id","Queue_Id","Process_Id","Thread_Id","Grid_Size","Kernel_Id","Kernel_Name","Workgroup_Size","LDS_Block_Size","Scratch_Size","VGPR_Count","Accum_VGPR_Count","SGPR_Count","Counter_Name","Counter_Value","Start_Timestamp","End_Timestamp"
+1,1,"Agent 9",1,16927,16927,256,10,"__amd_rocclr_fillBufferAligned",256,0,0,8,0,48,"SQ_INSTS_LDS",0.00000000e+00,42863710273457,42863710274937
+1,1,"Agent 9",1,16927,16927,256,10,"__amd_rocclr_fillBufferAligned",256,0,0,8,0,48,"SQ_LDS_BANK_CONFLICT",0.00000000e+00,42863710273457,42863710274937
+2,2,"Agent 9",1,16927,16927,64,13,"void fragment_banks<false, false>(HIP_vector_type<unsigned int, 4u>*)",64,1024,0,4,0,16,"SQ_INSTS_LDS",2.000000,42863710651780,42863710653140
+2,2,"Agent 9",1,16927,16927,64,13,"void fragment_banks<false, false>(HIP_vector_type<unsigned int, 4u>*)",64,1024,0,4,0,16,"SQ_LDS_BANK_CONFLICT",0.00000000e+00,42863710651780,42863710653140
+3,3,"Agent 9",1,16927,16927,512,9,"__amd_rocclr_copyBuffer",512,0,0,8,0,32,"SQ_INSTS_LDS",0.00000000e+00,42863710725101,42863710726941
+3,3,"Agent 9",1,16927,16927,512,9,"__amd_rocclr_copyBuffer",512,0,0,8,0,32,"SQ_LDS_BANK_CONFLICT",0.00000000e+00,42863710725101,42863710726941
+4,4,"Agent 9",1,16927,16927,256,10,"__amd_rocclr_fillBufferAligned",256,0,0,8,0,48,"SQ_INSTS_LDS",0.00000000e+00,42863712405597,42863712407037
+4,4,"Agent 9",1,16927,16927,256,10,"__amd_rocclr_fillBufferAligned",256,0,0,8,0,48,"SQ_LDS_BANK_CONFLICT",0.00000000e+00,42863712405597,42863712407037
+5,5,"Agent 9",1,16927,16927,64,12,"void fragment_banks<false, true>(HIP_vector_type<unsigned int, 4u>*)",64,1024,0,4,0,16,"SQ_INSTS_LDS",2.000000,42863712454238,42863712455518
+5,5,"Agent 9",1,16927,16927,64,12,"void fragment_banks<false, true>(HIP_vector_type<unsigned int, 4u>*)",64,1024,0,4,0,16,"SQ_LDS_BANK_CONFLICT",4.000000,42863712454238,42863712455518
+6,6,"Agent 9",1,16927,16927,512,9,"__amd_rocclr_copyBuffer",512,0,0,8,0,32,"SQ_INSTS_LDS",0.00000000e+00,42863712502598,42863712504278
+6,6,"Agent 9",1,16927,16927,512,9,"__amd_rocclr_copyBuffer",512,0,0,8,0,32,"SQ_LDS_BANK_CONFLICT",0.00000000e+00,42863712502598,42863712504278
+7,7,"Agent 9",1,16927,16927,256,10,"__amd_rocclr_fillBufferAligned",256,0,0,8,0,48,"SQ_INSTS_LDS",0.00000000e+00,42863712570919,42863712572199
+7,7,"Agent 9",1,16927,16927,256,10,"__amd_rocclr_fillBufferAligned",256,0,0,8,0,48,"SQ_LDS_BANK_CONFLICT",0.00000000e+00,42863712570919,42863712572199
+8,8,"Agent 9",1,16927,16927,64,11,"void fragment_banks<true, true>(HIP_vector_type<unsigned int, 4u>*)",64,1024,0,4,0,16,"SQ_INSTS_LDS",2.000000,42863712617159,42863712618399
+8,8,"Agent 9",1,16927,16927,64,11,"void fragment_banks<true, true>(HIP_vector_type<unsigned int, 4u>*)",64,1024,0,4,0,16,"SQ_LDS_BANK_CONFLICT",4.000000,42863712617159,42863712618399
+9,9,"Agent 9",1,16927,16927,512,9,"__amd_rocclr_copyBuffer",512,0,0,8,0,32,"SQ_INSTS_LDS",0.00000000e+00,42863712666000,42863712667680
+9,9,"Agent 9",1,16927,16927,512,9,"__amd_rocclr_copyBuffer",512,0,0,8,0,32,"SQ_LDS_BANK_CONFLICT",0.00000000e+00,42863712666000,42863712667680

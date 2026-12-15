@@ -1,5 +1,41 @@
 # MI355X validation
 
+[Follow-up on held-out Primus-Turbo kernels](SCAN.md): one reproducible 4 GiB MXFP8 descriptor defect, MXFP6 coverage and latency triage, with raw device observations and CPU-only replay.
+
+## LDS bank model on production code
+
+Crusoe 218, allocation 422959, physical MI355X GPU 7 (`0003:00:04.0`), HIP/clang 7.2.26015 / `7b800a194662`, `rocprofv3` 1.1.0. Each harness required one visible gfx950 at the selected BDF. GPUs 0–5 continued running FLUX. Logs, complete disassemblies, copies of the exact loaded ELFs, proof manifests and raw counter CSVs are under `/shared_nfs/zirui/experiments/lds218-b5XQbK/` (`profile`, `profile2`, `profile6`, `profile5` for original, +1, +2 and fragment controls respectively).
+
+Scanned the unmodified [Primus-Turbo transpose](https://github.com/AMD-AGI/Primus-Turbo/blob/c64aea793f2cfcaed1bd2d43b4bc3c5afc757be0/csrc/kernels/transpose/transpose_2d.cu) translation unit: **8 entry symbols, 76 static DS sites; 1 entry / 3 sites with reviewed address semantics**. No claim about the other 73 sites. For the `Bytes16` fallback, tid `t`, row pitch `p` in packets: `0x7270` writes spill slot `16*p+t` (not explicit in source); `0x7278` writes tile slot `p*(t/16)+t%16`; `0x7294` reads `p*(t%16)+t/16`. Each site executes once per wave, four full waves. All three builds have identical entry words except for the row stride and private-region base literals.
+
+| Target dispatch only | Model excess, summed over sites/waves | `SQ_LDS_BANK_CONFLICT` | `SQ_INSTS_LDS` | Payload oracle |
+|---|---:|---:|---:|---|
+| Primus as shipped, pitch 20 (+4) | 16 | 16 | 12 | 256 packets pass |
+| Scratch source copy, pitch 17 (+1) | 0 | **16** | 12 | 256 packets pass |
+| Scratch source copy, pitch 18 (+2) | 0 | 0 | 12 | 256 packets pass |
+| Single-wave linear put/get control | 0 | 0 | 2 | 64 packets pass |
+| Fragment transpose, original | 4 | 4 | 2 | 64 packets pass |
+| Fragment transpose, matched XOR swizzle | 0 | **4** | 2 | 64 packets pass |
+
+[Unmodified profiler CSVs](tests/captures/mi355x/) include helper copies/fills; the table excludes them by target kernel name. The hardware counter is **per dispatch**, not per PC. For the fragment controls the generated ISA has exactly one `ds_write_b128` and one `ds_read_b128` in each entry. All four dwords per packet were compared against independent host indices. This distinguishes functional preservation from counter concordance: the half-wave model misses two cases on this MI355X. It does **not** establish which site or arbitration rule causes the residual stalls, nor any runtime speedup. Do not recommend the XOR or +1 change on the basis of the model alone. A changed DS address-register operand in the Primus ELF and an unrelated ELF both returned `unsupported` in the Bytes16 scanner; neither was dispatched by that test.
+
+Reproduce on Linux with the above toolchain, an authorized idle GPU and a matching source checkout. Run in a fresh directory (`R` = verifier root, `PT` = Primus-Turbo root, `CPU` = absolute `check.sh` success directory). For the two controls use temporary `.cu` copies of the same source with only `smem[TILE][TILE + 4]` changed to `smem[TILE][TILE + (sizeof(T) == 16 ? P : 4)]` (`P=1,2`).
+
+```bash
+B=/opt/rocm/llvm/bin
+hipcc -std=c++17 -O2 --offload-arch=gfx950 --genco -I"$PT/csrc/include" \
+  "$PT/csrc/kernels/transpose/transpose_2d.cu" -o transpose.bundle
+"$B/clang-offload-bundler" --type=o --unbundle --targets=hipv4-amdgcn-amd-amdhsa--gfx950 \
+  --input=transpose.bundle --output=transpose.hsaco
+OBJDUMP="$B/llvm-objdump" bash "$R/examples/scan_lds.sh" transpose.hsaco "$CPU"
+entry=_ZN12primus_turbo12_GLOBAL__N_119transpose_2d_kernelINS0_7Bytes16ELi16ELb0EEEvPKT_PS3_iil
+hipcc -O2 --offload-arch=gfx950 "$R/smoke/primus_transpose.hip" -o runner
+hipcc -O2 --offload-arch=gfx950 --save-temps "$R/smoke/fragment_banks.hip" -o fragment
+# Set ROCR_VISIBLE_DEVICES and BDF for the same idle, authorized device first.
+rocprofv3 -d original --output-format csv --pmc SQ_LDS_BANK_CONFLICT SQ_INSTS_LDS -- ./runner transpose.hsaco "$entry" "$BDF"
+rocprofv3 -d controls --output-format csv --pmc SQ_LDS_BANK_CONFLICT SQ_INSTS_LDS -- ./fragment "$BDF"
+```
+
 ## Two-wave exchange, MFMA and progress — 2026-12-10 UTC
 
 All three final runs went through login 007 to Crusoe compute 179, job 401888, MI355X GPU 7 (`0003:00:04.0`, `renderD184`), using the isolated device, compiler image and Lean binary described below. Before each launch we checked GPU utilization, VRAM and mapped KFD PIDs. A nonzero utilization snapshot stopped one attempted follow-up before dispatch; a later idle check succeeded. GPUs 0–5 were in use and not exposed to the test container.

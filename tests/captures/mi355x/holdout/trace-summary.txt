@@ -1,0 +1,8 @@
+/shared_nfs/zirui/rank0.1791684679284730471.pt.trace.json nccl [{'id': 0, 'name': 'AMD Instinct MI355X', 'totalGlobalMem': 309220868096, 'computeMajor': 9, 'computeMinor': 5, 'maxThreadsPerBlock': 1024, 'maxThreadsPerMultip
+kernel events 78965
+top 1404868.027999999 ncclDevKernel_Generic_2(ncclDevKernelArgsStorage<5120ul>) [clone .kd]
+top 819098.7489999997 kernel_gemm_4w_0.kd
+top 810535.4860000004 kernel_gemm_0.kd
+turbo_gemm_mxfp8_256x256 0
+quantize_mxfp6_kernel 0
+transpose_2d_kernel 0
