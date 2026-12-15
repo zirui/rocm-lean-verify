@@ -1,5 +1,7 @@
 # Primus-Turbo discovery scan: MI355X, 2026-12-15
 
+See also the [broader corpus scan and three additional findings](CORPUS.md).
+
 **One confirmed incorrect-result defect, one unresolved performance candidate, two performance candidates deprioritized.** Tested `c64aea793f2cfcaed1bd2d43b4bc3c5afc757be0`, native HIP 7.2.26015 / clang `7b800a194662`, node 218 GPU 7 (`0003:00:04.0`). No Primus-Turbo working-tree edits. Scope is the gfx950 specializations and dispatches below, not the whole repo. [Captured evidence](tests/captures/mi355x/holdout/); full source copies, ELFs, disassembly and ROCgdb logs: `/shared_nfs/zirui/experiments/lds-holdout-vHV0Ud/`.
 
 ## Confirmed: Turbo MXFP8 silently produces wrong answers at the 4 GiB operand boundary

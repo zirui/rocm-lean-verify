@@ -1,0 +1,7 @@
+warm-up: all outputs equal one
+replay: correct elements 0 / 16384
+Traceback (most recent call last):
+  File "/work/primus_hk_stream.py", line 24, in <module>
+    assert torch.equal(o,v), 'captured forward must recompute attention after zero_'
+           ^^^^^^^^^^^^^^^^
+AssertionError: captured forward must recompute attention after zero_

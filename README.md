@@ -138,6 +138,8 @@ OBJDUMP=/opt/rocm/llvm/bin/llvm-objdump bash examples/scan_lds.sh transpose.hsac
 
 A [follow-up discovery scan](SCAN.md) uses live wave addresses without new kernel fingerprints. It records a **4 GiB raw-buffer extent correctness defect** in Primus-Turbo MXFP8 GEMM, an MXFP6 bank-conflict candidate, and a transpose rewrite whose counter improvement did not translate into a material latency win.
 
+[Corpus scan and new defects](CORPUS.md): all 53 in-scope native Primus-Turbo translation units, Triton/Gluon/FlyDSL artifacts, and controlled MI355X reproducers for strided group offsets, aligned reduce workspace and a lost HipKittens graph launch. Static inventory, live wave samples, numerical checks and proofs have separate coverage counts.
+
 ## TODO
 
 - Broaden the machine semantics beyond reviewed block profiles: derive the address and sync summaries from smaller instruction rules, track EXEC/divergence, nonzero waits and multiple workgroups; justify any new ABI/target independently.

@@ -1,0 +1,15 @@
+"Correlation_Id","Dispatch_Id","Agent_Id","Queue_Id","Process_Id","Thread_Id","Grid_Size","Kernel_Id","Kernel_Name","Workgroup_Size","LDS_Block_Size","Scratch_Size","VGPR_Count","Accum_VGPR_Count","SGPR_Count","Counter_Name","Counter_Value","Start_Timestamp","End_Timestamp"
+1,1,"Agent 8",1,26288,26288,8192,10,"__amd_rocclr_fillBufferAligned",256,0,0,8,0,48,"SQ_INSTS_LDS",0.00000000e+00,46603511433021,46603511435221
+1,1,"Agent 8",1,26288,26288,8192,10,"__amd_rocclr_fillBufferAligned",256,0,0,8,0,48,"SQ_LDS_BANK_CONFLICT",0.00000000e+00,46603511433021,46603511435221
+2,2,"Agent 8",1,26288,26288,8192,10,"__amd_rocclr_fillBufferAligned",256,0,0,8,0,48,"SQ_INSTS_LDS",0.00000000e+00,46603511523181,46603511525061
+2,2,"Agent 8",1,26288,26288,8192,10,"__amd_rocclr_fillBufferAligned",256,0,0,8,0,48,"SQ_LDS_BANK_CONFLICT",0.00000000e+00,46603511523181,46603511525061
+3,3,"Agent 8",1,26288,26288,8192,10,"__amd_rocclr_fillBufferAligned",256,0,0,8,0,48,"SQ_INSTS_LDS",0.00000000e+00,46603511573741,46603511575821
+3,3,"Agent 8",1,26288,26288,8192,10,"__amd_rocclr_fillBufferAligned",256,0,0,8,0,48,"SQ_LDS_BANK_CONFLICT",0.00000000e+00,46603511573741,46603511575821
+4,4,"Agent 8",1,26288,26288,8192,10,"__amd_rocclr_fillBufferAligned",256,0,0,8,0,48,"SQ_INSTS_LDS",0.00000000e+00,46603511622582,46603511624542
+4,4,"Agent 8",1,26288,26288,8192,10,"__amd_rocclr_fillBufferAligned",256,0,0,8,0,48,"SQ_LDS_BANK_CONFLICT",0.00000000e+00,46603511622582,46603511624542
+5,5,"Agent 8",1,26288,26288,256,10,"__amd_rocclr_fillBufferAligned",256,0,0,8,0,48,"SQ_INSTS_LDS",0.00000000e+00,46603511672342,46603511673742
+5,5,"Agent 8",1,26288,26288,256,10,"__amd_rocclr_fillBufferAligned",256,0,0,8,0,48,"SQ_LDS_BANK_CONFLICT",0.00000000e+00,46603511672342,46603511673742
+6,6,"Agent 8",1,26288,26288,2048,12,"void primus_turbo::hipkittens::(anonymous namespace)::hk_attn_fwd_ker<false>(kittens::gl<__hip_bfloat16, -1, -1, -1, -1>, kittens::gl<__hip_bfloat16, -1, -1, -1, -1>, kittens::gl<__hip_bfloat16, -1, -1, -1, -1>, kittens::gl<__hip_bfloat16, -1, -1, -1, -1>, kittens::gl<float, -1, -1, -1, -1>, int, int, int, int, int, float)",512,0,32,64,0,80,"SQ_INSTS_LDS",6528.000000,46603545703181,46603545730301
+6,6,"Agent 8",1,26288,26288,2048,12,"void primus_turbo::hipkittens::(anonymous namespace)::hk_attn_fwd_ker<false>(kittens::gl<__hip_bfloat16, -1, -1, -1, -1>, kittens::gl<__hip_bfloat16, -1, -1, -1, -1>, kittens::gl<__hip_bfloat16, -1, -1, -1, -1>, kittens::gl<__hip_bfloat16, -1, -1, -1, -1>, kittens::gl<float, -1, -1, -1, -1>, int, int, int, int, int, float)",512,0,32,64,0,80,"SQ_LDS_BANK_CONFLICT",0.00000000e+00,46603545703181,46603545730301
+7,7,"Agent 8",1,26288,26288,512,5,"__amd_rocclr_copyBuffer",512,0,0,8,0,32,"SQ_INSTS_LDS",0.00000000e+00,46603545822622,46603545824862
+7,7,"Agent 8",1,26288,26288,512,5,"__amd_rocclr_copyBuffer",512,0,0,8,0,32,"SQ_LDS_BANK_CONFLICT",0.00000000e+00,46603545822622,46603545824862

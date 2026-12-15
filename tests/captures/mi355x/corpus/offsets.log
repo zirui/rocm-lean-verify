@@ -1,0 +1,2 @@
+stride (1,) expected [0, 2, 2, 5] actual [0, 2, 2, 5]
+stride (2,) expected [0, 2, 2, 5] actual [0, 2, 9, 9]

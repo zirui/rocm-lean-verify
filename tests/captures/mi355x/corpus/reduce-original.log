@@ -1,0 +1,8 @@
+n=8192 need=8 supplied=8 absmax=17
+n=8192 need=8 supplied=128 absmax=17
+n=16384 need=16 supplied=16 absmax=17
+n=16384 need=16 supplied=128 REJECT /shared_nfs/zirui/code/Primus-Turbo/csrc/kernels/reduce/reduce.cu:37 in function reduce_row_impl: Assertion failed: need_elems * sizeof(ComputeType) >= workspace_sizes. workspace too small for ping-pong
+n=131072 need=128 supplied=128 absmax=17
+n=131072 need=128 supplied=128 absmax=17
+n=131088 need=136 supplied=136 absmax=17
+n=131088 need=136 supplied=256 REJECT /shared_nfs/zirui/code/Primus-Turbo/csrc/kernels/reduce/reduce.cu:37 in function reduce_row_impl: Assertion failed: need_elems * sizeof(ComputeType) >= workspace_sizes. workspace too small for ping-pong
