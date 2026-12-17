@@ -1,0 +1,4 @@
+GPU[7]		: GPU use (%): 0
+GPU[7]		: GPU Memory Allocated (VRAM%): 0
+BDF=0003:00:04.0 M=16 packed_N=32 first_tile_mismatch=0/512 y[16]=14 expected=14
+BDF=0003:00:04.0 M=16 packed_N=4294967328 first_tile_mismatch=0/512 y[16]=14 expected=14

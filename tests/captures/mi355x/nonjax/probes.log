@@ -1,0 +1,27 @@
+fbb50ae5f8d76b31936e64f645f5036ce8fd3c62615a528cb47ce7767c5c680f  primus_sparse_mla.py
+f0b9d196bba3960aa84795d291ad036fc07a7b2578d95570e62ab15efe003bf7  primus_cross_entropy.py
+zirzhang RUNNING crsuse2-m2m-v3-039
+WARNING: AMD GPU device(s) is/are in a low-power state. Check power control/runtime_status
+
+torch.float32 0 loss -0.0 nonfinite_grad 0 matches True
+torch.float32 32768 loss nan nonfinite_grad 32769 matches False
+torch.bfloat16 0 loss -0.0 nonfinite_grad 0 matches True
+torch.bfloat16 32768 loss nan nonfinite_grad 32769 matches False
+rlv-nonjax-QbfVAG cross_entropy exit=1
+slot 0 outputs equal one 16384 / 16384 lse equal -128 32 / 32 first 1.0 -128.0
+slot 63 outputs equal one 0 / 16384 lse equal -128 0 / 32 first nan -inf
+rlv-nonjax-QbfVAG sparse_mla exit=1
+torch.float32 0 loss -0.0 nonfinite_grad 0 matches True
+torch.float32 32768 loss -0.0 nonfinite_grad 0 matches True
+torch.bfloat16 0 loss -0.0 nonfinite_grad 0 matches True
+torch.bfloat16 32768 loss -0.0 nonfinite_grad 0 matches True
+control cross_entropy exit=0
+slot 0 outputs equal one 16384 / 16384 lse equal -128 32 / 32 first 1.0 -128.0
+slot 63 outputs equal one 16384 / 16384 lse equal -128 32 / 32 first 1.0 -128.0
+control sparse_mla exit=0
+/primus-flux-util-431641-flux-431641-20261217T024209Z-2255 true 0 2026-12-17T02:42:22.784611757Z
+GPU[7]		: GPU use (%): 0
+GPU[7]		: GPU Memory Allocated (VRAM%): 0
+GPU[7]		: PCI Bus: 0003:00:04.0
+[20261217 08:54:36][rank-0/6][INFO]     step=53000 loss=0.5144 mem=24.15/238.77GB peak_mem=127.61GB gnorm=0.3207 step_time=0.42s throughput=76.8292samples/gpu/s elapsed=371.70m eta=465.10m
+[20261217 08:56:10][rank-0/6][INFO]     step=53200 loss=0.5167 mem=24.15/238.77GB peak_mem=127.61GB gnorm=0.3204 step_time=0.47s throughput=68.3452samples/gpu/s elapsed=373.26m eta=521.28m

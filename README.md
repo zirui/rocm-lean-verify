@@ -1,5 +1,7 @@
 # rocm-lean-verify
 
+[Primus-Turbo correctness findings](FINDINGS.md): nine MI355X cases with triggering inputs, observed results and controls.
+
 A Lean 4 verifier with two distinct proof targets on AMD GPUs:
 
 - **Code object:** check gfx950 ELF entry words for a wave64 global transfer, a two-wave LDS exchange, or a single-wave signed INT8 MFMA tile. The device tests dispatch the same ELF that was checked. These are narrow instruction profiles, not a general AMDGPU interpreter.
