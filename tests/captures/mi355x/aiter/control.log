@@ -1,0 +1,17 @@
+zirzhang RUNNING crsuse2-m2m-v3-039
+WARNING: AMD GPU device(s) is/are in a low-power state. Check power control/runtime_status
+
+softmax 0 nonfinite 0 match True
+cross_entropy 0 loss -0.0 nonfinite_grad 0 match True
+softmax 16384 nonfinite 0 match True
+cross_entropy 16384 loss -0.0 nonfinite_grad 0 match True
+layernorm add False quant False bias_stride 1 wrong 0 match True
+layernorm add False quant True bias_stride 1 wrong 0 match True
+layernorm add True quant False bias_stride 1 wrong 0 match True
+layernorm add True quant True bias_stride 1 wrong 0 match True
+layernorm add False quant False bias_stride 2 wrong 0 match True
+layernorm add False quant True bias_stride 2 wrong 0 match True
+layernorm add True quant False bias_stride 2 wrong 0 match True
+layernorm add True quant True bias_stride 2 wrong 0 match True
+topk 128 match True
+topk 129 match True

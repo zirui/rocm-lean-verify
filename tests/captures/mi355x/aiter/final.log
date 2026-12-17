@@ -1,0 +1,15 @@
+Thu Dec 17 09:34:33 UTC 2026
+crsuse2-m2m-v3-039
+/primus-flux-util-431641-flux-431641-20261217T024209Z-2255 running=true restarts=0 since=2026-12-17T02:42:22.784611757Z
+GPU[0]		: GPU use (%): 100
+GPU[1]		: GPU use (%): 100
+GPU[2]		: GPU use (%): 100
+GPU[3]		: GPU use (%): 100
+GPU[4]		: GPU use (%): 100
+GPU[5]		: GPU use (%): 100
+GPU[6]		: GPU use (%): 0
+GPU[7]		: GPU use (%): 0
+GPU[7]		: GPU Memory Allocated (VRAM%): 0
+GPU[7]		: PCI Bus: 0003:00:04.0
+[20261217 09:32:18][rank-0/6][INFO]     step=58400 loss=0.5085 mem=24.15/239.05GB peak_mem=127.61GB gnorm=0.3921 step_time=0.42s throughput=76.8868samples/gpu/s elapsed=409.40m eta=427.29m
+[20261217 09:33:41][rank-0/6][INFO]     step=58600 loss=0.4887 mem=24.15/239.05GB peak_mem=127.61GB gnorm=0.3740 step_time=0.42s throughput=76.6014samples/gpu/s elapsed=410.79m eta=427.49m

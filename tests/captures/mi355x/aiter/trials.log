@@ -1,0 +1,38 @@
+Thu Dec 17 09:33:13 UTC 2026
+crsuse2-m2m-v3-039
+zirzhang RUNNING crsuse2-m2m-v3-039
+WARNING: AMD GPU device(s) is/are in a low-power state. Check power control/runtime_status
+
+GPU[7]		: GPU use (%): 0
+GPU[7]		: GPU Memory Allocated (VRAM%): 0
+2026-12-17T02:42:22.784611757Z 0
+--- local
+softmax 0 nonfinite 0 match True
+cross_entropy 0 loss -0.0 nonfinite_grad 0 match True
+softmax 16384 nonfinite 16385 match False
+cross_entropy 16384 loss nan nonfinite_grad 16385 match False
+layernorm add False quant False bias_stride 1 wrong 0 match True
+layernorm add False quant True bias_stride 1 wrong 0 match True
+layernorm add True quant False bias_stride 1 wrong 0 match True
+layernorm add True quant True bias_stride 1 wrong 0 match True
+layernorm add False quant False bias_stride 2 wrong 64 match False
+layernorm add False quant True bias_stride 2 wrong 64 match False
+layernorm add True quant False bias_stride 2 wrong 64 match False
+layernorm add True quant True bias_stride 2 wrong 64 match False
+topk 128 match True
+topk 129 ValueError arange's range must be a power of 2
+exit=1
+--- crs
+softmax 0 nonfinite 0 match True
+softmax 16384 nonfinite 16385 match False
+layernorm add False quant False bias_stride 1 wrong 0 match True
+layernorm add False quant True bias_stride 1 wrong 0 match True
+layernorm add True quant False bias_stride 1 wrong 0 match True
+layernorm add True quant True bias_stride 1 wrong 0 match True
+layernorm add False quant False bias_stride 2 wrong 64 match False
+layernorm add False quant True bias_stride 2 wrong 64 match False
+layernorm add True quant False bias_stride 2 wrong 64 match False
+layernorm add True quant True bias_stride 2 wrong 64 match False
+topk 128 match True
+topk 129 ValueError arange's range must be a power of 2
+exit=1
