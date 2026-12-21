@@ -1,0 +1,33 @@
+crsuse2-m2m-v3-019
+
+transpose
+devices=1 PCI=0003:00:04.0 arch=gfx950:sramecc+:xnack- name=AMD Instinct MI355X
+PASS: 256 transposed packets, all four words
+
+pad1
+devices=1 PCI=0003:00:04.0 arch=gfx950:sramecc+:xnack- name=AMD Instinct MI355X
+PASS: 256 transposed packets, all four words
+
+pad2
+devices=1 PCI=0003:00:04.0 arch=gfx950:sramecc+:xnack- name=AMD Instinct MI355X
+PASS: 256 transposed packets, all four words
+
+gather
+mismatch output packet 16 word 0: expected 12349 got 12409
+devices=1 PCI=0003:00:04.0 arch=gfx950:sramecc+:xnack- name=AMD Instinct MI355X
+
+adam
+PASS _adamw_mt_kernel: 1025 updates, unchanged grad and seven guards per buffer; device observation only
+
+proof manifest
+75001df5d9632b36500c716646973f8bc1dcd2add78e32cd4bf76f6987c4285a  final/CPU.sha256
+GPU[0]		: GPU use (%): 100
+GPU[1]		: GPU use (%): 100
+GPU[2]		: GPU use (%): 100
+GPU[3]		: GPU use (%): 100
+GPU[4]		: GPU use (%): 100
+GPU[5]		: GPU use (%): 100
+GPU[6]		: GPU use (%): 0
+GPU[7]		: GPU use (%): 0
+GPU[7]		: GPU Memory Allocated (VRAM%): 0
+primus-flux-util-426987-flux-426987-20261216T025742Z-2058

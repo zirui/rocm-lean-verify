@@ -5,12 +5,34 @@ open RocmLeanVerify Examples ExchangeISA
 
 -- Bind the ELF, PC-relative loads, every lane's addresses, publication and
 -- spill slots. They start beyond the 2048-byte stage and are lane-private.
-theorem object_checked : objectWords = blocks.flatMap Prod.fst ∧ tableAddr + 1536 ≤ entryPC ∧
+theorem object_checked : objectWords = blocks.flatten ∧ tableAddr + 1536 ≤ entryPC ∧
     entryPC + 316 < 2^32 ∧ tableWords.size = 384 ∧
     (∀ i, off 0 i = exchange.source i ∧ off 1 i = exchange.putAt i ∧ off 2 i = exchange.getAt i ∧
       Legal 18432 16 16 (2048+16*i.val)) ∧ Published trace 20 27 ∧ Ready trace 9 12 ∧
     Ready trace 15 20 ∧ Ready trace 27 30 ∧ Ready trace 30 32 ∧ Ready trace 32 34 := by
   decide +kernel
+
+-- These scalar sequences have no live-ins. No fixed PC displacements or
+-- assumed table pointers are supplied to the instruction evaluator.
+theorem table_pointers : ∀ bias ∈ [0, 2^32-entryPC, 2^40],
+    columnBase bias 2 4 = some (bias+tableAddr) ∧
+    columnBase bias 17 0 = some (bias+tableAddr+4) ∧
+    columnBase bias 39 0 = some (bias+tableAddr+8) := by
+  intro b hb; simp only [List.mem_cons, List.not_mem_nil, or_false] at hb
+  rcases hb with rfl | rfl | rfl <;> decide +kernel
+
+theorem indexed_pointers : ∀ i : Fin 128,
+    tablePointer objectWords i 2 4 7 2 = some (tableAddr + 12*i.val) ∧
+    tablePointer objectWords i 17 0 29 0 = some (tableAddr + 12*i.val + 4) ∧
+    tablePointer objectWords i 39 0 52 0 = some (tableAddr + 12*i.val + 8) := by decide +kernel
+
+-- Decode the actual producer-to-consumer bytes independently of the block tags.
+-- At the window boundary v3 is the stage address and v[0:1] points to the
+-- immutable gather-table word. Its low four bits are cleared after the wait.
+theorem decoded_handoff : ∀ i : Fin 128,
+    windowOps i = some [.put (exchange.putAt i) 6, .event (.waitZero false),
+        .event (.waitZero false), .event .barrier, .event (.issue true), .event (.waitZero true),
+        .event .other, .get (exchange.getAt i) 6] := by decide +kernel
 
 -- Per-lane scratch forwarding is an ISA assumption: the first write/read pair
 -- is issued in order to the same address without an intervening LGKM=0 wait.
@@ -35,11 +57,11 @@ private def packetStep (input gathered : Option α) (st : PacketState α) : List
   | [0xdc7c8000,0x00060600] => {st with output := st.reg}
   | _ => st
 
-private def phase (ops : List (List Nat × Event Bool)) (x y : Option α) (st : PacketState α) :=
-  ops.foldl (fun q op => packetStep x y q op.1) st
+private def phase (ops : List (List Nat)) (x y : Option α) (st : PacketState α) :=
+  ops.foldl (packetStep x y) st
 
 def exchangeOutput (code : List Nat) (input initial scratch : Nat → α) (order : List (Fin 128)) (j : Nat) :=
-  if code != blocks.flatMap Prod.fst then none else
+  if code != blocks.flatten then none else
   if h : j < 128 then
     let before := fun i => phase (blocks.take 23) (some (input (off 0 i / 16))) none {}
     let r : Fin 128 := ⟨j,h⟩

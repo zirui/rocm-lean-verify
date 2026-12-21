@@ -1,0 +1,60 @@
+crsuse2-m2m-v3-171
+
+
+============================ ROCm System Management Interface ============================
+=================================== % time GPU is busy ===================================
+GPU[0]		: GPU use (%): 100
+GPU[1]		: GPU use (%): 100
+GPU[2]		: GPU use (%): 100
+GPU[3]		: GPU use (%): 100
+GPU[4]		: GPU use (%): 100
+GPU[5]		: GPU use (%): 100
+GPU[6]		: GPU use (%): 0
+GPU[7]		: GPU use (%): 0
+==========================================================================================
+=================================== Current Memory Use ===================================
+GPU[0]		: GPU Memory Allocated (VRAM%): 78
+GPU[0]		: GPU Memory Read/Write Activity (%): 27
+GPU[0]		: Memory Activity: N/A
+GPU[0]		: Not supported on the given system
+GPU[1]		: GPU Memory Allocated (VRAM%): 78
+GPU[1]		: GPU Memory Read/Write Activity (%): 27
+GPU[1]		: Memory Activity: N/A
+GPU[1]		: Not supported on the given system
+GPU[2]		: GPU Memory Allocated (VRAM%): 78
+GPU[2]		: GPU Memory Read/Write Activity (%): 27
+GPU[2]		: Memory Activity: N/A
+GPU[2]		: Not supported on the given system
+GPU[3]		: GPU Memory Allocated (VRAM%): 78
+GPU[3]		: GPU Memory Read/Write Activity (%): 27
+GPU[3]		: Memory Activity: N/A
+GPU[3]		: Not supported on the given system
+GPU[4]		: GPU Memory Allocated (VRAM%): 78
+GPU[4]		: GPU Memory Read/Write Activity (%): 27
+GPU[4]		: Memory Activity: N/A
+GPU[4]		: Not supported on the given system
+GPU[5]		: GPU Memory Allocated (VRAM%): 78
+GPU[5]		: GPU Memory Read/Write Activity (%): 27
+GPU[5]		: Memory Activity: N/A
+GPU[5]		: Not supported on the given system
+GPU[6]		: GPU Memory Allocated (VRAM%): 0
+GPU[6]		: GPU Memory Read/Write Activity (%): 0
+GPU[6]		: Memory Activity: N/A
+GPU[6]		: Not supported on the given system
+GPU[7]		: GPU Memory Allocated (VRAM%): 0
+GPU[7]		: GPU Memory Read/Write Activity (%): 0
+GPU[7]		: Memory Activity: N/A
+GPU[7]		: Not supported on the given system
+==========================================================================================
+======================================= PCI Bus ID =======================================
+GPU[0]		: PCI Bus: 0002:00:01.0
+GPU[1]		: PCI Bus: 0002:00:02.0
+GPU[2]		: PCI Bus: 0002:00:03.0
+GPU[3]		: PCI Bus: 0002:00:04.0
+GPU[4]		: PCI Bus: 0003:00:01.0
+GPU[5]		: PCI Bus: 0003:00:02.0
+GPU[6]		: PCI Bus: 0003:00:03.0
+GPU[7]		: PCI Bus: 0003:00:04.0
+==========================================================================================
+================================== End of ROCm SMI Log ===================================
+/primus-flux-util-437764-flux-437764-20261218T041209Z-2057 0 2026-12-18T04:12:30.933553363Z

@@ -1,0 +1,3 @@
+'GemmReadVersions.transpose_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GemmReadVersions.exposed_byte' depends on axioms: [propext, Quot.sound]
+'GemmReadVersions.guarded_byte' depends on axioms: [propext, Quot.sound]

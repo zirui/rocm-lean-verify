@@ -1,0 +1,6 @@
+bad M=524272 N=16 K=8192 mismatch=0/8388352 first=8388352 last=0 C[0]=8192 expected=8192
+bad M=524288 N=16 K=8192 mismatch=4096/8388608 first=0 last=4095 C[0]=0 expected=8192
+bad M=524304 N=16 K=8192 mismatch=3840/8388864 first=256 last=4095 C[0]=8192 expected=8192
+fixed M=524272 N=16 K=8192 mismatch=0/8388352 first=8388352 last=0 C[0]=8192 expected=8192
+fixed M=524288 N=16 K=8192 mismatch=0/8388608 first=8388608 last=0 C[0]=8192 expected=8192
+fixed M=524304 N=16 K=8192 mismatch=0/8388864 first=8388864 last=0 C[0]=8192 expected=8192

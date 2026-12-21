@@ -1,0 +1,13 @@
+unchanged tile tile transfer
+unchanged mfma mfma mfma
+unchanged exchange _Z8exchangePK6PacketPS_ exchange
+unchanged tile-entry exchange2 tile-entry
+unchanged tile-entry transpose2 tile-entry
+unchanged tile-basic transpose2 tile-entry
+_adamw_mt_kernel	6400	3156	9520a018c5673d6585feafa324013c8076261370dd036b0c2cd8806757ff1828
+unsupported: expected AMDHSA ELF64 code object version 6
+v5 bound; v6 still rejects _adamw_mt_kernel
+fused_scaling_group_sum_routing_kernel	6656	8072	2ad9144a054af62b3b7e6a86da83227a32b7a39739f6cf3ab4b6a6cf84abc895
+unsupported: expected AMDHSA ELF64 code object version 6
+v5 bound; v6 still rejects fused_scaling_group_sum_routing_kernel
+corrupted second descriptor: no partial inventory

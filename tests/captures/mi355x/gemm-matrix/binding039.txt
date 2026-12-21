@@ -1,0 +1,17 @@
+Thu Dec 17 07:20:55 UTC 2026
+crsuse2-m2m-v3-039
+PASS: all four Lean windows cover the reference entry; same launch descriptor and full entry except two AGPR words / ten waits and one branch displacement
+22eed3d64ad78f182df4d6f1e0efa65c5f1892c2d95537d8d9516fe61db928e0  /shared_nfs/zirui/experiments/rlv-grid-cpu-OMmLGD/both.co
+d418b2fd2a7304ef5e975826ecbe7aba422346c6cbb17fddc909dc84b81b655d  ready.co
+de0811835770c98114d69bee6300a4cb84239305c27c9c406fcb1f5be8e4802d  acc.co
+9308f1f21094c20167336e5c48881556209504245427b6525bfa953f965b24ab  accepted-src/tests/gemm_ready.py
+BadCheckpoint.lean:5:83: error: Tactic `decide` proved that the proposition
+is false
+injected +1 matrix count: kernel rejection, no proof object
+'GemmEndToEnd.raw_packet' depends on axioms: [propext, Quot.sound]
+'GemmEndToEnd.pinned' depends on axioms: [propext]
+'GemmEndToEnd.inverse' depends on axioms: [propext, Quot.sound]
+'GemmEndToEnd.frame' depends on axioms: [propext, Quot.sound]
+'GemmEndToEnd.covers' depends on axioms: [propext, Quot.sound]
+'GemmEndToEnd.dispatch' depends on axioms: [propext, Quot.sound]
+ccfda079601b7fe374f334b746b68d0691c2a090f87aa0953457192a3c7aaf7d  proof-release/CPU.sha256

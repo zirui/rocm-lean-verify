@@ -1,0 +1,21 @@
+crsuse2-m2m-v3-039
+Thu Dec 17 08:44:37 UTC 2026
+zirzhang
+zirzhang RUNNING crsuse2-m2m-v3-039
+WARNING: AMD GPU device(s) is/are in a low-power state. Check power control/runtime_status
+
+GPU[7]		: GPU use (%): 0
+GPU[7]		: GPU Memory Allocated (VRAM%): 0
+true 0 2026-12-17T02:42:22.784611757Z
+86d87ee173a756ae4f493109a3cc7185aa42a6cd4536db91594f528bd4495c72  primus_cross_entropy.py
+2d67d18cd749bb41f8dc51fe7d38a9e11490e9a7d1fae53cb59ae2ab4f9d42a3  primus_turbo/triton/cross_entropy.py
+988c4b80b932dc4856b5fe4a1400705866292672e572f2e42d686594338c891e  primus_turbo/pytorch/ops/cross_entropy.py
+d320fa9f8b816d8604fc5805ecbe078b63938d8d2cbde6808b8f3f120bbd65de  /shared_nfs/zirui/experiments/lds-corpus-NfZtES/attn64
+PASS causal D=64 S=1024, checked every output and LSE
+ec51d62afe903f39cdc95f0242d40664efcb6cf93d9fb3e5a65d75bceffd76b6  /shared_nfs/zirui/experiments/lds-corpus-NfZtES/attn128
+PASS causal D=128 S=1024, checked every output and LSE
+Traceback (most recent call last):
+  File "/case/primus_cross_entropy.py", line 5, in <module>
+    assert torch.cuda.device_count() == 1 and 'MI355X' in torch.cuda.get_device_name()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

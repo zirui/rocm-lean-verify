@@ -1,0 +1,37 @@
+zirzhang RUNNING crsuse2-m2m-v3-039
+WARNING: AMD GPU device(s) is/are in a low-power state. Check power control/runtime_status
+
+73eb7f67790ec44479fdff0cced87cf20dd08a36d2f903736f82a5d07a4506c3  primus_turbo/triton/attention/sparse_mla.py
+1dcc784803c2eb32c47f7bb296b40b4da8b02bd58e217fbe47c1fb0a99cb8945  primus_turbo/triton/utils/triton_knobs_helper.py
+fe0852a0b42ce0672eeef0d263200261ec4a9b59d650e2840458108b60085b9c  primus_turbo/pytorch/core/utils.py
+Autotuning kernel _sparse_mla_fwd_tr_kernel with config BLOCK_H: 32, TILE_K: 16, waves_per_eu: 0, num_warps: 4, num_ctas: 1, num_stages: 2, maxnreg: None
+Autotuning kernel _sparse_mla_fwd_tr_kernel with config BLOCK_H: 32, TILE_K: 16, waves_per_eu: 1, num_warps: 4, num_ctas: 1, num_stages: 2, maxnreg: None
+Autotuning kernel _sparse_mla_fwd_tr_kernel with config BLOCK_H: 32, TILE_K: 16, waves_per_eu: 0, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _sparse_mla_fwd_tr_kernel with config BLOCK_H: 32, TILE_K: 16, waves_per_eu: 1, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _sparse_mla_fwd_tr_kernel with config BLOCK_H: 32, TILE_K: 16, waves_per_eu: 0, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _sparse_mla_fwd_tr_kernel with config BLOCK_H: 32, TILE_K: 16, waves_per_eu: 1, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _sparse_mla_fwd_tr_kernel with config BLOCK_H: 32, TILE_K: 32, waves_per_eu: 0, num_warps: 4, num_ctas: 1, num_stages: 2, maxnreg: None
+Autotuning kernel _sparse_mla_fwd_tr_kernel with config BLOCK_H: 32, TILE_K: 32, waves_per_eu: 1, num_warps: 4, num_ctas: 1, num_stages: 2, maxnreg: None
+Autotuning kernel _sparse_mla_fwd_tr_kernel with config BLOCK_H: 32, TILE_K: 32, waves_per_eu: 0, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _sparse_mla_fwd_tr_kernel with config BLOCK_H: 32, TILE_K: 32, waves_per_eu: 1, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _sparse_mla_fwd_tr_kernel with config BLOCK_H: 32, TILE_K: 32, waves_per_eu: 0, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _sparse_mla_fwd_tr_kernel with config BLOCK_H: 32, TILE_K: 32, waves_per_eu: 1, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _sparse_mla_fwd_tr_kernel with config BLOCK_H: 64, TILE_K: 16, waves_per_eu: 0, num_warps: 4, num_ctas: 1, num_stages: 2, maxnreg: None
+Autotuning kernel _sparse_mla_fwd_tr_kernel with config BLOCK_H: 64, TILE_K: 16, waves_per_eu: 1, num_warps: 4, num_ctas: 1, num_stages: 2, maxnreg: None
+Autotuning kernel _sparse_mla_fwd_tr_kernel with config BLOCK_H: 64, TILE_K: 16, waves_per_eu: 0, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _sparse_mla_fwd_tr_kernel with config BLOCK_H: 64, TILE_K: 16, waves_per_eu: 1, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _sparse_mla_fwd_tr_kernel with config BLOCK_H: 64, TILE_K: 16, waves_per_eu: 0, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _sparse_mla_fwd_tr_kernel with config BLOCK_H: 64, TILE_K: 16, waves_per_eu: 1, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _sparse_mla_fwd_tr_kernel with config BLOCK_H: 64, TILE_K: 32, waves_per_eu: 0, num_warps: 4, num_ctas: 1, num_stages: 2, maxnreg: None
+Autotuning kernel _sparse_mla_fwd_tr_kernel with config BLOCK_H: 64, TILE_K: 32, waves_per_eu: 1, num_warps: 4, num_ctas: 1, num_stages: 2, maxnreg: None
+Autotuning kernel _sparse_mla_fwd_tr_kernel with config BLOCK_H: 64, TILE_K: 32, waves_per_eu: 0, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _sparse_mla_fwd_tr_kernel with config BLOCK_H: 64, TILE_K: 32, waves_per_eu: 1, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None
+Autotuning kernel _sparse_mla_fwd_tr_kernel with config BLOCK_H: 64, TILE_K: 32, waves_per_eu: 0, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Autotuning kernel _sparse_mla_fwd_tr_kernel with config BLOCK_H: 64, TILE_K: 32, waves_per_eu: 1, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None
+Triton autotuning for function _sparse_mla_fwd_tr_kernel,
+with key as (32, 64, 512, 64, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.int32', 'torch.float32', 'torch.bfloat16', 'torch.float32'),
+finished after 15.31s,
+best config selected: BLOCK_H: 32, TILE_K: 16, waves_per_eu: 0, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None;
+slot 0 outputs equal one 16384 / 16384 lse equal -128 32 / 32 first 1.0 -128.0
+slot 63 outputs equal one 0 / 16384 lse equal -128 0 / 32 first nan -inf
+24 mla-elves

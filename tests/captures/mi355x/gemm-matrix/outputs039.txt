@@ -1,0 +1,65 @@
+crsuse2-m2m-v3-039
+Thu Dec 17 05:36:48 UTC 2026
+job 431641, gfx950, GPU 7 only, symbolic predictions frozen before launch, padded A/B/scale backing
+22eed3d64ad78f182df4d6f1e0efa65c5f1892c2d95537d8d9516fe61db928e0  /shared_nfs/zirui/experiments/rlv-grid-cpu-OMmLGD/both.co
+d418b2fd2a7304ef5e975826ecbe7aba422346c6cbb17fddc909dc84b81b655d  ready.co
+de0811835770c98114d69bee6300a4cb84239305c27c9c406fcb1f5be8e4802d  acc.co
+51dffb1a3cfb88d8fa9fc0856a8e2f6d703801976270a29f143da88dc92af290  padded
+9e28c35261198eb7f7f0e5faedb182b70f0229fc82dc6a81127b4fb31839f842  smoke/vmcnt_gemm.hip
+cc27c00642b99d8e2f2b226f5fa7fd26bf19465f1ce5f6f75685b8c8c6ade984  ready/turbo/turbo_gemm_mxfp8_kernel.h
+padded.both.grid
+pci=0003:00:04.0 M=N=256 K=384 incorrect=0/65536 tail=intact
+pci=0003:00:04.0 M=N=272 K=384 incorrect=0/73984 tail=intact
+pci=0003:00:04.0 M=N=256 K=512 incorrect=0/65536 tail=intact
+pci=0003:00:04.0 M=N=272 K=512 incorrect=0/73984 tail=intact
+pci=0003:00:04.0 M=N=256 K=640 incorrect=0/65536 tail=intact
+pci=0003:00:04.0 M=N=272 K=640 incorrect=0/73984 tail=intact
+pci=0003:00:04.0 M=N=256 K=1024 incorrect=0/65536 tail=intact
+pci=0003:00:04.0 M=N=272 K=1024 incorrect=0/73984 tail=intact
+padded.ready.grid
+pci=0003:00:04.0 M=N=256 K=384 incorrect=0/65536 tail=intact
+pci=0003:00:04.0 M=N=272 K=384 incorrect=0/73984 tail=intact
+pci=0003:00:04.0 M=N=256 K=512 incorrect=0/65536 tail=intact
+pci=0003:00:04.0 M=N=272 K=512 incorrect=0/73984 tail=intact
+pci=0003:00:04.0 M=N=256 K=640 incorrect=0/65536 tail=intact
+pci=0003:00:04.0 M=N=272 K=640 incorrect=0/73984 tail=intact
+pci=0003:00:04.0 M=N=256 K=1024 incorrect=0/65536 tail=intact
+pci=0003:00:04.0 M=N=272 K=1024 incorrect=0/73984 tail=intact
+padded.ready.rounding
+pci=0003:00:04.0 M=N=256 K=384 incorrect=0/65536 tail=intact
+pci=0003:00:04.0 M=N=272 K=384 incorrect=0/73984 tail=intact
+pci=0003:00:04.0 M=N=256 K=512 incorrect=0/65536 tail=intact
+pci=0003:00:04.0 M=N=272 K=512 incorrect=0/73984 tail=intact
+pci=0003:00:04.0 M=N=256 K=640 incorrect=0/65536 tail=intact
+pci=0003:00:04.0 M=N=272 K=640 incorrect=0/73984 tail=intact
+pci=0003:00:04.0 M=N=256 K=1024 incorrect=0/65536 tail=intact
+pci=0003:00:04.0 M=N=272 K=1024 incorrect=0/73984 tail=intact
+padded.ready.first-refill
+first-refill C[0,64]=1 doubled=0/1 pci=0003:00:04.0 M=N=256 K=384 incorrect=0/65536 tail=intact
+first-refill C[0,64]=1 doubled=0/2 pci=0003:00:04.0 M=N=272 K=384 incorrect=0/73984 tail=intact
+first-refill C[0,64]=1 doubled=0/1 pci=0003:00:04.0 M=N=256 K=512 incorrect=0/65536 tail=intact
+first-refill C[0,64]=1 doubled=0/2 pci=0003:00:04.0 M=N=272 K=512 incorrect=0/73984 tail=intact
+first-refill C[0,64]=1 doubled=0/1 pci=0003:00:04.0 M=N=256 K=640 incorrect=0/65536 tail=intact
+first-refill C[0,64]=1 doubled=0/2 pci=0003:00:04.0 M=N=272 K=640 incorrect=0/73984 tail=intact
+first-refill C[0,64]=1 doubled=0/1 pci=0003:00:04.0 M=N=256 K=1024 incorrect=0/65536 tail=intact
+first-refill C[0,64]=1 doubled=0/2 pci=0003:00:04.0 M=N=272 K=1024 incorrect=0/73984 tail=intact
+padded.acc
+pci=0003:00:04.0 M=N=256 K=384 incorrect=0/65536 changed_from_dot=140 tail=intact
+pci=0003:00:04.0 M=N=272 K=384 incorrect=0/73984 changed_from_dot=405 tail=intact
+pci=0003:00:04.0 M=N=256 K=512 incorrect=0/65536 changed_from_dot=203 tail=intact
+pci=0003:00:04.0 M=N=272 K=512 incorrect=0/73984 changed_from_dot=443 tail=intact
+pci=0003:00:04.0 M=N=256 K=640 incorrect=0/65536 changed_from_dot=210 tail=intact
+pci=0003:00:04.0 M=N=272 K=640 incorrect=0/73984 changed_from_dot=512 tail=intact
+pci=0003:00:04.0 M=N=256 K=1024 incorrect=0/65536 changed_from_dot=194 tail=intact
+pci=0003:00:04.0 M=N=272 K=1024 incorrect=0/73984 changed_from_dot=448 tail=intact
+d61c7701d116:primus-flux-util-431641-flux-431641-20261217T024209Z-2255
+GPU[0]		: GPU use (%): 100
+GPU[1]		: GPU use (%): 100
+GPU[2]		: GPU use (%): 100
+GPU[3]		: GPU use (%): 100
+GPU[4]		: GPU use (%): 100
+GPU[5]		: GPU use (%): 100
+GPU[6]		: GPU use (%): 0
+GPU[7]		: GPU use (%): 0
+GPU[7]		: GPU Memory Allocated (VRAM%): 0
+GPU[7]		: PCI Bus: 0003:00:04.0

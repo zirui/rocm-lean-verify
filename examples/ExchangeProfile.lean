@@ -1,4 +1,6 @@
 import Checks
+import RocmLeanVerify.Handoff
+import RocmLeanVerify.Lane
 import RocmLeanVerify.Diagnostic
 import ObjectWords
 
@@ -13,7 +15,30 @@ private abbrev lg : Event Bool := .issue false
 private abbrev v0 : Event Bool := .waitZero true
 private abbrev l0 : Event Bool := .waitZero false
 
-def blocks : List (List Nat × Event Bool) := [
+def off (column : Nat) (i : Fin 128) := tableWords[3*i.val+column]! / 16 * 16
+
+def columnBase (bias word pair : Nat) := Gfx950.scalarAddress (bias+entryPC+4*word)
+  (fun _ => none) none pair ((objectWords.drop word).take 5)
+
+-- Reaching definitions in this bound entry: the initial AND defines v4;
+-- each MAD reads v4, an encoded stride and the scalar column base.
+def tablePointer (code : List Nat) (i : Fin 128) (baseWord pair madWord outV : Nat) := do
+  let a ← Gfx950.scalarAddress (entryPC+4*baseWord) (fun _ => none) none pair ((code.drop baseWord).take 5)
+  let regs := fun r => if r == 256 then some (Lane.Value.num (.ofNat 32 i.val))
+    else if r == pair then some (.num (.ofNat 32 a))
+    else if r == pair+1 then some (.num (.ofNat 32 (a/2^32))) else none
+  let regs ← Lane.eval regs (code.take 2 ++ (code.drop madWord).take 2)
+  Lane.wide regs (256+outV)
+
+-- The pre-window stage address is still supplied under the table contract.
+def windowOps (i : Fin 128) := Handoff.replay (fun r => match r with
+    | 0 => (tablePointer objectWords i 39 0 52 0).map (.ofNat 32)
+    | 1 => (tablePointer objectWords i 39 0 52 0).map (fun a => .ofNat 32 (a / 2^32))
+    | 3 => some (.ofNat 32 (off 1 i)) | _ => none)
+  (fun _ => false) (fun a => if a < tableAddr || a % 4 != 0 then none
+    else tableWords[(a-tableAddr)/4]?.map (.ofNat 32)) ((objectWords.drop 57).take 11)
+
+private def before : List (List Nat × Event Bool) := [
   -- v4 = local x. Form &map[x][0] (stride 12); fetch its byte offset.
   ([0x260800ff,1023,0xbe841c00,0x8004ff04,disp 3 0,0x8205ff05,0xffffffff,
     0xd1e80402,0x00111904], .other), ([0xdc508000,0x017f0002],vm),
@@ -27,23 +52,23 @@ def blocks : List (List Nat × Event Bool) := [
     0x04140702,0xd1fe0002,0x02120702,0xbe801c00,0x8000ff00,disp 40 8,0x8201ff01,0xffffffff],.other),
   ([0xbf8c0f70],v0), ([0xd9be0800,0x00000602],lg), ([0xbf8c0f70],v0),
   ([0xdc508000,0x037f0000],vm), ([0xd9fe0800,0x06000002],lg),
-  ([0xd1e80000,0x00011904],.other), ([0xbf8c0f70],v0), ([0x260606d0],.other), ([0xbf8cc07f],l0),
-  -- Publish v[6:9] to the staged slot. Cross the barrier; fetch &map[x][2].
-  ([0xd9be0000,0x00000603],lg), ([0xbf8cc07f],l0), ([0xbf8cc07f],l0), ([0xbf8a0000],.barrier),
-  ([0xdc508000,0x007f0000],vm), ([0xbf8c0f70],v0), ([0x260000d0],.other),
-  ([0xd9fe0000,0x06000000],lg), ([0x24000884],.other), ([0xbf8cc07f],l0),
+  ([0xd1e80000,0x00011904],.other), ([0xbf8c0f70],v0), ([0x260606d0],.other), ([0xbf8cc07f],l0)]
+
+private def handoffCode : List (List Nat) := [[0xd9be0000,0x00000603], [0xbf8cc07f],
+  [0xbf8cc07f], [0xbf8a0000], [0xdc508000,0x007f0000], [0xbf8c0f70], [0x260000d0], [0xd9fe0000,0x06000000]]
+
+private def afterWindow : List (List Nat × Event Bool) := [([0x24000884],.other), ([0xbf8cc07f],l0),
   ([0xd9be0800,0x00000602],lg), ([0xbf8cc07f],l0), ([0xd9fe0800,0x06000002],lg),
   ([0xbf8cc07f],l0), ([0xdc7c8000,0x00060600],vm), ([0xbf810000],.other)]
 
-def off (column : Nat) (i : Fin 128) := tableWords[3*i.val+column]! / 16 * 16
-
-def trace := blocks.map Prod.snd
+def blocks := before.map Prod.fst ++ handoffCode ++ afterWindow.map Prod.fst
+def trace := before.map Prod.snd ++ Handoff.trace ((windowOps 0).getD []) ++ afterWindow.map Prod.snd
 
 end ExchangeISA
 open ExchangeISA
 
 def main : IO UInt32 := do
-  let status ← checkWords entryPC objectWords (blocks.flatMap Prod.fst)
+  let status ← checkWords entryPC objectWords blocks.flatten
   if status != 0 then return status
   for i in List.finRange 128 do
     for (col, expected, pcOffset) in [(0,exchange.source i,108),(1,exchange.putAt i,228),(2,exchange.getAt i,264)] do

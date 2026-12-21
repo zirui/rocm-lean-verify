@@ -9,6 +9,18 @@ A Lean 4 verifier with two distinct proof targets on AMD GPUs:
 - **Code object:** check gfx950 ELF entry words for a wave64 global transfer, a two-wave LDS exchange, or a single-wave signed INT8 MFMA tile. The device tests dispatch the same ELF that was checked. These are narrow instruction profiles, not a general AMDGPU interpreter.
 - **Plan:** check which writer supplied an LDS read and whether its write completed before the read. Plans can be built-in Lean values or bounded JSON; a plan certificate alone does not verify compiled code.
 
+[Measured CDNA4 semantic surface and replay commands](ISA.md) (syntax coverage is not semantic coverage).
+
+[Open TODOs: shared CDNA4 instruction and memory model](ROADMAP.md#shared-cdna4-instruction-and-memory-model-todos), with [Primus-Turbo/AITER production acceptance](ROADMAP.md#production-acceptance-protocol).
+
+[General verifier roadmap and acceptance gates](ROADMAP.md), including the [contract design TODOs and cross-family coverage](ROADMAP.md#contract-design-todos-cross-family-coverage): shared gfx950 instruction semantics, independent tensor obligations and held-out production sites. The CPU replays are `python3 tests/check_bias_layout.py` (strided views) and `python3 tests/check_reduction.py` (masked reductions, a bounded attention row, and packed MXFP4 values). Both require Lean 4.24.0 and pyelftools.
+
+**Two-wave entry-to-exit check:** `bash check.sh NEW_DIR tests/fixtures/tile-basic.gfx950.co --tile-entry transpose2 examples/TransposeRoute.lean` (pinned Linux `LEAN_BIN`). The trusted route spec names an input permutation, gather permutation and independent expected output. Unlike the table-driven exchange profile, the bytecode is not matched against a kernel fingerprint. The accepted protocol is one full-EXEC `(128,1,1)` workgroup moving aligned 16-byte packets through one LDS handoff. See [what was proved and run](VALIDATION.md#entry-to-exit-masks-and-reuse).
+
+**Production K-loop:** [Primus-Turbo E5M2 partial waits](VALIDATION.md#production-k-loop-partial-waits). The original first refill is unsafe in the model; delaying one reader reproduces the predicted wrong dot on MI355X. There is a separate exit register-readiness obligation. The [bounded full-entry verification](VALIDATION.md#bounded-full-entry-certificate) targets the repaired ELF, not the original or every floating-point input. `bash check.sh CPU_DIR` builds and audits the reusable rules. `bash tests/check_gemm_routes.sh CPU_DIR NEW_DIR 4` separately generates and kernel-checks the costly dispatch certificates. The last argument is the **CPU** concurrency limit (1–4); neither command dispatches a GPU.
+
+**Optimizer and router holdouts:** the [Primus AdamW case](VALIDATION.md#adamw-dispatch-and-update) links full/tail memory effects and normal-path update accuracy for a pinned caller. The [grouped router case](VALIDATION.md#grouped-router-holdout) instead returns a concrete refutation: padded experts can win a tie at zero. Passing gate mechanics do not mean every candidate kernel is correct.
+
 ## LDS plans
 
 Two in-bounds reads can fetch packets from different
@@ -126,6 +138,14 @@ The smoke reruns the proofs. A [trusted emitter](smoke/Emit.lean) takes the same
 plans and their proofs and generates HIP. [Observed bitwise results](VALIDATION.md)
 are not a proof of machine-code equivalence or floating-point correctness.
 
+## Global-copy provenance
+
+[The FP4 shuffle case](COPY.md) checks which input dword supplies each output dword, not just whether both addresses fit. Lean replays the active lane's compiled load/store window under reviewed live-ins. It distinguishes an in-bounds wrong row on a wide packed tensor; the original production launcher and a source-stride control were tested on MI355X. The finite proofs replay on CPU in `check.sh`.
+
+## Raw-buffer descriptor capacity
+
+[`Descriptor.check`](RocmLeanVerify/Descriptor.lean) replays a bound scalar machine-code slice to extract the byte length used by a gfx950 raw-buffer load. Check an independent half-open interval: return covered, the first missing byte, or unknown. The [MXFP8 example and node-019 controls](DESCRIPTOR.md) distinguish a truncating 4 GiB multiply from a saturating implementation on the actual ELFs; neither outcome certifies the whole kernel. A [generic straight-line window checker](DESCRIPTOR.md#across-entries-straight-line-srd-windows) extracts the SRD slice without an entry fingerprint; E5M2 GEMM refutes the tile extent at 4 GiB, while two rebased MXFP6 quantization entries cover their specified windows.
+
 ## Advisory LDS bank analysis (not an authorization gate)
 
 [`b128Excess`](RocmLeanVerify/Lds.lean) takes **64 aligned 16-byte slot indices** for a single DS read/write. It implements the [TileCert CDNA4 half-wave model](https://github.com/djsaunde/tilecert/blob/9d410a0/TileCert/Hardware/AmdLdsModel.lean) for b128 only; no TileCert dependency. Do not use it for masked waves, other widths, atomics or timing. `Checks.lean` proves that swizzling both sides of `fragment` preserves its original transpose contract and that a write-only swizzle fails. **Zero model excess is not a hardware guarantee**: see the [MI355X counterexamples](VALIDATION.md#lds-bank-model-on-production-code).
@@ -141,6 +161,8 @@ OBJDUMP=/opt/rocm/llvm/bin/llvm-objdump bash examples/scan_lds.sh transpose.hsac
 `scan_lds.sh ELF` inventories static `ds_*` sites via LLVM, not executions. The optional `cpu` argument evaluates a narrow performance profile: the Primus-Turbo Bytes16 transpose with `(M,N,batch)=(16,16,1)` and a `(256,1,1)` block. The importer checks a normalized fingerprint of the complete entry and extracts the two layout literals, rather than guessing addresses from a mnemonic or recognizing a file name. A changed register/opcode or missing symbol is unsupported (20); the other entries are inventory only. Neither this report nor its hardware smoke proves Primus kernel correctness. The separate exchange report uses its existing ELF certificate and prints each actual spill/stage site and wave.
 
 A [follow-up discovery scan](SCAN.md) uses live wave addresses without new kernel fingerprints. It records a **4 GiB raw-buffer extent correctness defect** in Primus-Turbo MXFP8 GEMM, an MXFP6 bank-conflict candidate, and a transpose rewrite whose counter improvement did not translate into a material latency win.
+
+[Non-JAX kernel census and verifier coverage](NONJAX.md): every first-party source file is accounted for; actual ELF binding, whole-entry eligibility, and numerical findings have separate denominators. Includes cross-entropy and sparse-MLA empty-tile counterexamples and controls.
 
 [Corpus scan and new defects](CORPUS.md): all 53 in-scope native Primus-Turbo translation units, Triton/Gluon/FlyDSL artifacts, and controlled MI355X reproducers for strided group offsets, aligned reduce workspace and a lost HipKittens graph launch. Static inventory, live wave samples, numerical checks and proofs have separate coverage counts.
 

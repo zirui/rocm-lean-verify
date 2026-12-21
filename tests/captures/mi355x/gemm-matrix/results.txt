@@ -1,0 +1,27 @@
+039 CPU only; no GPU dispatch in this experiment
+'GemmLaunch.startup' depends on axioms: [propext]
+'GemmLaunch.operands' depends on axioms: [propext]
+'GemmLaunch.exposed' depends on axioms: [propext, Quot.sound]
+'GemmGuarded.startup' depends on axioms: [propext]
+'GemmGuarded.order' depends on axioms: [propext, Quot.sound]
+'GemmMatrix.bindings' does not depend on any axioms
+'GemmMatrix.dot_error' depends on axioms: [propext, Quot.sound]
+'GemmMatrix.fp8_dot' depends on axioms: [propext, Quot.sound]
+'GemmMatrix.backedges' depends on axioms: [propext]
+'GemmMatrix.axes' depends on axioms: [propext]
+'GemmMatrix.unique_output' depends on axioms: [propext, Quot.sound]
+'GemmMatrix.wrong_column' does not depend on any axioms
+'GemmMatrix.all_exits' depends on axioms: [propext]
+'GemmMatrix.direct_exit' depends on axioms: [propext]
+'GemmMatrix.protocol_uniform' does not depend on any axioms
+'GemmMatrix.exit_war' depends on axioms: [propext, Quot.sound]
+'RocmLeanVerify.GridDot.bf8_domain' does not depend on any axioms
+'RocmLeanVerify.GridDot.tree_exact' depends on axioms: [propext, Quot.sound]
+'exact_integer' depends on axioms: [propext, Quot.sound]
+PASS: proof audit complete; see /shared_nfs/zirui/experiments/rlv-grid-cpu-OMmLGD/release/CPU.sha256
+8916701fc6197da3c2c3addf5fc2fcf047472273356571faefb697eb3017ccfb  /shared_nfs/zirui/experiments/rlv-grid-cpu-OMmLGD/release/CPU.sha256
+22eed3d64ad78f182df4d6f1e0efa65c5f1892c2d95537d8d9516fe61db928e0  /shared_nfs/zirui/experiments/rlv-grid-cpu-OMmLGD/both.co
+c26d59451ff8056d13c7f3a3f767cb84cdc8c4dcbcdd9a6537b568b00d7e2473  /shared_nfs/zirui/experiments/rlv-gemm-NIDMGs/b-swap.hsaco
+431641 RUNNING crsuse2-m2m-v3-039 crsuse2-m2m-v3-039
+NODELIST STATE
+crsuse2-m2m-v3-019 alloc

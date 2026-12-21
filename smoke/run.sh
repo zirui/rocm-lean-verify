@@ -2,7 +2,7 @@
 # Run only on an already authorized, isolated MI355X. Never consumes a prebuilt proof or plan.
 set -euo pipefail
 root=$(cd -- "$(dirname -- "$0")/.." && pwd)
-[[ $# = 1 || $# = 2 || ($# = 3 && ($3 = --exchange || $3 = --mfma)) ]] || { echo 'usage: bash smoke/run.sh NEW_DIRECTORY [CODE_OBJECT [--exchange | --mfma]]' >&2; exit 2; }
+[[ $# = 1 || $# = 2 || ($# = 5 && $3 = --tile-entry) || ($# = 3 && ($3 = --exchange || $3 = --mfma)) ]] || { echo 'usage: bash smoke/run.sh NEW_DIRECTORY [CODE_OBJECT [--exchange | --mfma | --tile-entry ENTRY TRUSTED_ROUTE.lean]]' >&2; exit 2; }
 bash "$root/check.sh" "$@"
 cd "$1"
 sha256sum --check --status CPU.sha256

@@ -1,0 +1,69 @@
+crsuse2-m2m-v3-039
+Thu Dec 17 07:05:16 UTC 2026
+job 431641 GPU 7 only; pinned Linux Lean 4.24.0; six fresh candidate reimports, data checks and exact ELF dispatches
+d9ce7c0776910e929b28b52c49877e3306b097202f918b42f43d1f95394e5876  ../proof-src/tests/fixtures/exchange.gfx950.co
+fe01b333359c529f794d7fbd9bda7c9d5e22884a4d09dd8844f56b3731dc6a23  ../proof-src/tests/fixtures/mfma.gfx950.co
+86d7c8498f63de986bd1b127a7b9a57f04072c79f57c6cc4961b2e30cddb81ac  ../proof-src/tests/fixtures/tile-basic.gfx950.co
+de5b81edfaaae3c31a515a65922595d41ac0d35ba184b5352bb0e114ad79243b  ../proof-src/tests/fixtures/tile-entry.gfx950.co
+067c97f2c43bc792acf97212d90079d37f6a171f94a5027e07e46d78dcfe0a11  ../proof-src/tests/fixtures/tile.gfx950.co
+189e35aae76571d3665a3f1608f2278ac04cace7a61093195a45439a58afe0a8  smoke.hip
+dd34c6b78d49ec344868d3fd2ceddbfc40eac823f7973341909400ad5d5c7492  plans.hpp
+=== basic ===
+'object_checked' depends on axioms: [propext, Quot.sound]
+'object_result' depends on axioms: [propext, Quot.sound]
+device=AMD Instinct MI355X arch=gfx950:sramecc+:xnack- pci=0003:00:04.0 hip_runtime=70226015 hip_driver=70226015
+PASS exchange lanes=128 bytes=2048 seeds=2 bitwise+guards+input
+PASS fragment lanes=64 bytes=1024 seeds=2 bitwise+guards+input
+PASS transpose2 lanes=128 bytes=2048 seeds=2 bitwise+guards+input
+=== swap ===
+'object_checked' depends on axioms: [propext, Quot.sound]
+'object_result' depends on axioms: [propext, Quot.sound]
+device=AMD Instinct MI355X arch=gfx950:sramecc+:xnack- pci=0003:00:04.0 hip_runtime=70226015 hip_driver=70226015
+PASS exchange lanes=128 bytes=2048 seeds=2 bitwise+guards+input
+PASS fragment lanes=64 bytes=1024 seeds=2 bitwise+guards+input
+PASS exchange-object lanes=128 bytes=2048 seeds=2 bitwise+guards+input
+=== transpose ===
+'object_checked' depends on axioms: [propext, Quot.sound]
+'object_result' depends on axioms: [propext, Quot.sound]
+device=AMD Instinct MI355X arch=gfx950:sramecc+:xnack- pci=0003:00:04.0 hip_runtime=70226015 hip_driver=70226015
+PASS exchange lanes=128 bytes=2048 seeds=2 bitwise+guards+input
+PASS fragment lanes=64 bytes=1024 seeds=2 bitwise+guards+input
+PASS transpose2 lanes=128 bytes=2048 seeds=2 bitwise+guards+input
+=== exchange ===
+'object_checked' depends on axioms: [propext, Quot.sound]
+'object_result' depends on axioms: [propext, Quot.sound]
+device=AMD Instinct MI355X arch=gfx950:sramecc+:xnack- pci=0003:00:04.0 hip_runtime=70226015 hip_driver=70226015
+PASS exchange lanes=128 bytes=2048 seeds=2 bitwise+guards+input
+PASS fragment lanes=64 bytes=1024 seeds=2 bitwise+guards+input
+PASS exchange-object lanes=128 bytes=2048 seeds=2 bitwise+guards+input
+=== mfma ===
+'object_checked' does not depend on any axioms
+'object_result' depends on axioms: [propext, Quot.sound]
+device=AMD Instinct MI355X arch=gfx950:sramecc+:xnack- pci=0003:00:04.0 hip_runtime=70226015 hip_driver=70226015
+PASS exchange lanes=128 bytes=2048 seeds=2 bitwise+guards+input
+PASS fragment lanes=64 bytes=1024 seeds=2 bitwise+guards+input
+PASS mfma 16x16x32 INT8 seeds=2 bitwise+guards+input
+=== tile ===
+'object_checked' depends on axioms: [propext, Quot.sound]
+'object_result' depends on axioms: [propext, Quot.sound]
+device=AMD Instinct MI355X arch=gfx950:sramecc+:xnack- pci=0003:00:04.0 hip_runtime=70226015 hip_driver=70226015
+PASS exchange lanes=128 bytes=2048 seeds=2 bitwise+guards+input
+PASS fragment lanes=64 bytes=1024 seeds=2 bitwise+guards+input
+PASS tile lanes=64 bytes=256 seeds=2 bitwise+guards+input
+unchanged 0
+wrong gather 21
+no rendezvous 22
+pending LDS value 20
+original optimizer and router word windows rebound identically
+cc6d675a6fea4da8cfc2c59c797573a599ca3103e0cb479b5ceb4d1e28d8fd68  ../regress/HoldoutWords.lean
+cc6d675a6fea4da8cfc2c59c797573a599ca3103e0cb479b5ceb4d1e28d8fd68  ../proof-src/tests/captures/mi355x/router/HoldoutWords.lean
+d61c7701d116:primus-flux-util-431641-flux-431641-20261217T024209Z-2255
+GPU[0]		: GPU use (%): 100
+GPU[1]		: GPU use (%): 100
+GPU[2]		: GPU use (%): 100
+GPU[3]		: GPU use (%): 100
+GPU[4]		: GPU use (%): 100
+GPU[5]		: GPU use (%): 100
+GPU[6]		: GPU use (%): 0
+GPU[7]		: GPU use (%): 0
+GPU[7]		: GPU Memory Allocated (VRAM%): 0

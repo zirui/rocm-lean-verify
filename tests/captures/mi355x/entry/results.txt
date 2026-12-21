@@ -1,0 +1,83 @@
+crsuse2-m2m-v3-019
+
+device-exchange2.log
+device=AMD Instinct MI355X arch=gfx950:sramecc+:xnack- pci=0003:00:04.0 hip_runtime=70226015 hip_driver=70226015
+PASS exchange lanes=128 bytes=2048 seeds=2 bitwise+guards+input
+PASS fragment lanes=64 bytes=1024 seeds=2 bitwise+guards+input
+PASS exchange-object lanes=128 bytes=2048 seeds=2 bitwise+guards+input
+
+device-transpose2.log
+device=AMD Instinct MI355X arch=gfx950:sramecc+:xnack- pci=0003:00:04.0 hip_runtime=70226015 hip_driver=70226015
+PASS exchange lanes=128 bytes=2048 seeds=2 bitwise+guards+input
+PASS fragment lanes=64 bytes=1024 seeds=2 bitwise+guards+input
+PASS transpose2 lanes=128 bytes=2048 seeds=2 bitwise+guards+input
+
+basic.device
+device=AMD Instinct MI355X arch=gfx950:sramecc+:xnack- pci=0003:00:04.0 hip_runtime=70226015 hip_driver=70226015
+PASS exchange lanes=128 bytes=2048 seeds=2 bitwise+guards+input
+PASS fragment lanes=64 bytes=1024 seeds=2 bitwise+guards+input
+PASS transpose2 lanes=128 bytes=2048 seeds=2 bitwise+guards+input
+
+bad.device
+transpose2 seed=0 output mismatch at guarded vector 2
+device=AMD Instinct MI355X arch=gfx950:sramecc+:xnack- pci=0003:00:04.0 hip_runtime=70226015 hip_driver=70226015
+PASS exchange lanes=128 bytes=2048 seeds=2 bitwise+guards+input
+PASS fragment lanes=64 bytes=1024 seeds=2 bitwise+guards+input
+
+primus.device
+devices=1 PCI=0003:00:04.0 arch=gfx950:sramecc+:xnack- name=AMD Instinct MI355X
+PASS shape=16x16 incorrect dwords=0 (payload + tail)
+devices=1 PCI=0003:00:04.0 arch=gfx950:sramecc+:xnack- name=AMD Instinct MI355X
+PASS shape=15x16 incorrect dwords=0 (payload + tail)
+devices=1 PCI=0003:00:04.0 arch=gfx950:sramecc+:xnack- name=AMD Instinct MI355X
+PASS shape=16x15 incorrect dwords=0 (payload + tail)
+mismatch output packet 128 word 0: expected 12377 got 0
+devices=1 PCI=0003:00:04.0 arch=gfx950:sramecc+:xnack- name=AMD Instinct MI355X
+FAIL shape=16x16 incorrect dwords=512 (payload + tail)
+
+reuse.device
+file=litmus.co pci=0003:00:04.0 reads=262144 stale-or-next(wave0,wave1)=0,0
+file=no-meet.co pci=0003:00:04.0 reads=262144 stale-or-next(wave0,wave1)=0,131072
+file=litmus.co pci=0003:00:04.0 reads=262144 stale-or-next(wave0,wave1)=0,0
+file=no-meet.co pci=0003:00:04.0 reads=262144 stale-or-next(wave0,wave1)=0,131072
+file=litmus.co pci=0003:00:04.0 reads=262144 stale-or-next(wave0,wave1)=0,0
+file=no-meet.co pci=0003:00:04.0 reads=262144 stale-or-next(wave0,wave1)=0,131072
+
+final-controls.log
+refuted: route lane=1 src=16 put=16 get=16 dst=16
+unknown: no single published transfer lane=0
+unsupported: opcode, register or dependency lane=0
+unchanged 0
+wrong gather 21
+no rendezvous 22
+pending LDS value 20
+
+ELFs and proof manifests (sha256)
+de5b81edfaaae3c31a515a65922595d41ac0d35ba184b5352bb0e114ad79243b  entry.co
+86d7c8498f63de986bd1b127a7b9a57f04072c79f57c6cc4961b2e30cddb81ac  basic.co
+8543b1ba4d89e45e3742c5fe16d415a97e9847785f115296469f067c1ab70d09  bad.co
+5327110626ff34284b815394a48d35b79d32935e3af4f0b74173091cfe2609f9  half.hsaco
+3daec7a2002abbbbc966d15b0d055bc7f0b108d7359f41b75ae81c7000296680  litmus.co
+d0fc7d2ed8fbf3dcbbf1acf2ccec094a33a78e62da734a31991068715648c440  no-meet.co
+7acc8f69dd8a586eb54993e792cc43bea9c21df32399a6b59e5214982772b51f  final-swap/CPU.sha256
+75ae7407a889ba1873b9d1cb23740a836a745b5bb0ae3fce36e58fd55ee14434  final-transpose/CPU.sha256
+dbc077f5b2531b87b1d02f0dd25ad293bcfbdc8990a211d834c403fbb5578b9c  final-holdout/CPU.sha256
+'TransposeHandoff.bound_handoff' depends on axioms: [propext, Quot.sound]
+'TransposeHandoff.half_readers' depends on axioms: [propext, Quot.sound]
+'RocmLeanVerify.phase_before_next' depends on axioms: [propext, Quot.sound]
+'object_result' depends on axioms: [propext, Quot.sound]
+'RocmLeanVerify.TileEntry.ordered' depends on axioms: [propext, Quot.sound]
+'indexed_pointers' depends on axioms: [propext, Quot.sound]
+'decoded_handoff' depends on axioms: [propext, Quot.sound]
+
+allocation and occupancy after experiments
+GPU[0]		: GPU use (%): 100
+GPU[1]		: GPU use (%): 100
+GPU[2]		: GPU use (%): 100
+GPU[3]		: GPU use (%): 100
+GPU[4]		: GPU use (%): 100
+GPU[5]		: GPU use (%): 100
+GPU[6]		: GPU use (%): 0
+GPU[7]		: GPU use (%): 0
+GPU[7]		: GPU Memory Allocated (VRAM%): 0
+primus-flux-util-426987-flux-426987-20261216T025742Z-2058

@@ -1,0 +1,37 @@
+crsuse2-m2m-v3-019
+pci=0003:00:04.0 M=N=256 K=512 incorrect=0/65536 tail=intact
+pci=0003:00:04.0 M=N=272 K=512 incorrect=0/73984 tail=intact
+pci=0003:00:04.0 M=N=256 K=640 incorrect=0/65536 tail=intact
+pci=0003:00:04.0 M=N=272 K=640 incorrect=0/73984 tail=intact
+pci=0003:00:04.0 M=N=256 K=1024 incorrect=0/65536 tail=intact
+pci=0003:00:04.0 M=N=272 K=1024 incorrect=0/73984 tail=intact
+adamw.hsaco.replay
+p[1024], guard[1025]: [1.3511372804641724, 1.625]
+PASS _adamw_mt_kernel: 1025 updates, unchanged grad and seven guards per buffer; device observation only
+adam-move.hsaco.replay
+p[1024], guard[1025]: [1.5, 1.3511372804641724]
+Mismatched elements: 2 / 1032 (0.2%)
+Greatest absolute difference: 0.27386271953582764 at index (1025,) (up to 2e-07 allowed)
+5ed217632e7a8256d0acf415cd902fa59382e274098ebb880868e01b2eb25f80  /shared_nfs/zirui/experiments/extent-holdout-BKMGLz/original.hsaco
+ec3cf9a6bfdbbb3d9f0d164646c2dfa33294adc6ee7d45ff4212ff9df072f383  adamw.hsaco
+0b4342470d3e349a924d29513e7f29dcebd5c31564fa97a1d89d8f78c995b9d2  adam-move.hsaco
+9dd390c889128e5546986e665b1784029ae0b75342ed77c2651a9ccb2c3c9088  numeric-audit/CPU.sha256
+'RocmLeanVerify.Rounding.pack_sign' depends on axioms: [propext, Quot.sound]
+'GemmRounding.result' depends on axioms: [propext, Quot.sound]
+'GemmRounding.boundary' does not depend on any axioms
+'AdamFrame.stores' depends on axioms: [propext]
+'AdamFrame.member' depends on axioms: [propext, Quot.sound]
+'AdamFrame.misdirected' depends on axioms: [propext]
+'exact_integer' depends on axioms: [propext, Quot.sound]
+PASS: proof audit complete; see /shared_nfs/zirui/experiments/rlv-goal-SmkBcJ/numeric-audit/CPU.sha256
+Both bindings and CPU manifest match
+GPU[0]		: GPU use (%): 100
+GPU[1]		: GPU use (%): 100
+GPU[2]		: GPU use (%): 100
+GPU[3]		: GPU use (%): 100
+GPU[4]		: GPU use (%): 100
+GPU[5]		: GPU use (%): 100
+GPU[6]		: GPU use (%): 0
+GPU[7]		: GPU use (%): 0
+GPU[7]		: GPU Memory Allocated (VRAM%): 0
+primus-flux-util-426987-flux-426987-20261216T025742Z-2058

@@ -6,6 +6,8 @@ See also the [broader corpus scan and three additional findings](CORPUS.md).
 
 ## Confirmed: Turbo MXFP8 silently produces wrong answers at the 4 GiB operand boundary
 
+Follow-up: [machine-bound SRD capacity certificates](DESCRIPTOR.md) for both production encodings, the independent tile contract, and an unknown-encoding control.
+
 **Reachability.** The MX_BLOCKWISE Turbo selector and Torch entry accept NT with `M,N % 16 == 0`, `K % 128 == 0`, `K >= 384`; there is no 4 GiB operand restriction. Tested the actual C++ launcher, including its two scale-preshuffle dispatches, with contiguous E4M3 inputs, E8M0 scales and FP16 output. This does not imply other backends or current FLUX training use that path.
 
 **Cause.** In [`turbo_gemm_mxfp8_kernel.h`](https://github.com/AMD-AGI/Primus-Turbo/blob/c64aea793f2cfcaed1bd2d43b4bc3c5afc757be0/csrc/kernels/gemm/turbo/turbo_gemm_mxfp8_kernel.h#L548-L555), the remaining byte spans become `uint32_t` SRD lengths. At `pid_m=0`, `524288 * 8192 = 2^32` bytes becomes **0**, not the 2 MiB required for the first 256 rows. At `524304` rows the length is 131072 bytes, enough for only 16 rows. [Lean arithmetic witness](examples/RawExtent.lean). On the actual ELF at entry `+0x364`, `buffer_load_dwordx4 v8, s[0:3], s24 offen lds`, ROCgdb observed `s2=0` (byte count) with full EXEC in the failing dispatch. This was found by reviewing the producer's buffer descriptor and testing a range boundary, **not** automatically by the LDS bank predictor.
@@ -22,7 +24,7 @@ See also the [broader corpus scan and three additional findings](CORPUS.md).
 
 ## LDS discovery and triage
 
-The [candidate list](tests/captures/mi355x/holdout/candidates.txt) predates the new counter runs. Rather than trusting a speculative static address expression or adding kernel fingerprints, [sample_lds.py](examples/sample_lds.py) reads **actual EXEC and the address VGPR plus encoded byte displacement**, before a breakpointed DS instruction. It inventories the entry and by default samples the first eight `ds_{read,write}_b128` sites. `LDS_OFFSETS` overrides the selection; other DS encodings and unhit sites are unknown, inactive lanes are null. Replay only complete aligned 64-lane samples with [WaveCost.lean](examples/WaveCost.lean). This is **dynamic sampling**, not a proof of other waves, paths, aliases or timing. Debugger and profiler/timing runs are separate.
+The [candidate list](tests/captures/mi355x/holdout/candidates.txt) predates the new counter runs. Rather than trusting a speculative static address expression or adding kernel fingerprints, [sample_lds.py](examples/sample_lds.py) reads **actual EXEC and the address VGPR plus encoded byte displacement**, before a breakpointed DS instruction. It inventories the entry and by default samples the first eight `ds_{read,write}_b128` sites. `LDS_OFFSETS=all` selects every b128 site without a per-build PC list; a comma-separated offset list still overrides the selection. Other DS encodings and unhit sites are unknown, inactive lanes are null. Replay only complete aligned 64-lane samples with [WaveCost.lean](examples/WaveCost.lean). This is **dynamic sampling**, not a proof of other waves, paths, aliases or timing. Debugger and profiler/timing runs are separate.
 
 | Corpus / selected entry | Static inventory | Selected sites → actual samples | Hardware result / decision |
 |---|---|---|---|

@@ -1,0 +1,21 @@
+side=256 K=384 block=(0,0) wave-matrix instructions=some 192
+side=256 K=512 block=(0,0) wave-matrix instructions=some 256
+side=256 K=640 block=(0,0) wave-matrix instructions=some 320
+side=256 K=1024 block=(0,0) wave-matrix instructions=some 512
+side=272 K=384 block=(0,0) wave-matrix instructions=some 192
+side=272 K=384 block=(0,1) wave-matrix instructions=some 192
+side=272 K=384 block=(1,0) wave-matrix instructions=some 192
+side=272 K=384 block=(1,1) wave-matrix instructions=some 192
+side=272 K=512 block=(0,0) wave-matrix instructions=some 256
+side=272 K=512 block=(0,1) wave-matrix instructions=some 256
+side=272 K=512 block=(1,0) wave-matrix instructions=some 256
+side=272 K=512 block=(1,1) wave-matrix instructions=some 256
+side=272 K=640 block=(0,0) wave-matrix instructions=some 320
+side=272 K=640 block=(0,1) wave-matrix instructions=some 320
+side=272 K=640 block=(1,0) wave-matrix instructions=some 320
+side=272 K=640 block=(1,1) wave-matrix instructions=some 320
+side=272 K=1024 block=(0,0) wave-matrix instructions=some 512
+side=272 K=1024 block=(0,1) wave-matrix instructions=some 512
+side=272 K=1024 block=(1,0) wave-matrix instructions=some 512
+side=272 K=1024 block=(1,1) wave-matrix instructions=some 512
+PASS: same-size A-source and undrained-exit controls rejected

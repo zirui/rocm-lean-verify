@@ -1,0 +1,27 @@
+zirzhang RUNNING crsuse2-m2m-v3-039
+WARNING: AMD GPU device(s) is/are in a low-power state. Check power control/runtime_status
+
+--- ../primus_turbo/triton/cross_entropy.py	2026-12-15 02:53:09.000000000 +0000
++++ primus_turbo/triton/cross_entropy.py	2026-12-17 08:50:13.969804304 +0000
+@@ -68,7 +68,8 @@
+         x = x.to(tl.float32)
+         block_max = tl.max(x)
+         m_new = tl.maximum(m, block_max)
+-        d = d * tl.exp(m - m_new) + tl.sum(tl.exp(x - m_new))
++        origin = tl.where(m_new == -float("inf"), 0.0, m_new)
++        d = d * tl.exp(m - origin) + tl.sum(tl.exp(x - origin))
+         m = m_new
+         if label_smoothing > 0:
+             x_sum += tl.sum(tl.where(mask, x, 0.0))
+e695b8af62ba08a984f3772f14fbe69caa37912e5862e29d1b0e832d3ba8cf31  primus_turbo/triton/cross_entropy.py
+torch.float32 0 loss -0.0 nonfinite_grad 0 matches True
+torch.float32 32768 loss -0.0 nonfinite_grad 0 matches True
+torch.bfloat16 0 loss -0.0 nonfinite_grad 0 matches True
+torch.bfloat16 32768 loss -0.0 nonfinite_grad 0 matches True
+5fe3235f5ef09036eafd56b7139e3458204426be8c77567529ac929db5e71f43  cache/53DVZVSSSPEHJ3I2F3YYTIVP7RPQ5JC5YHGVQKMYF7ODJEUQMYZA/turbo_cross_entropy_forward_kernel.hsaco
+c244435eb52d0e5e2ebc78c4ff00e8a6a03bfc0fa5edb265bda5015c4d127d18  cache/TRG7IR42CVOHWLE33MVOVHB5KCRWUU4SRZ6YCM5R4LIX4UMU4WXA/turbo_cross_entropy_backward_kernel.hsaco
+730d3d9734a6e9546cf716d3d882411aa70c437e04352be0232d12cc82cbd36f  cache/VI63FCUU337SBNCD6OSYAYDZOTERNVOXQJQ7U5YS53AD3JGFOJ5Q/turbo_cross_entropy_backward_kernel.hsaco
+14c2e3deb0ec6ed8e6febc758fd27ccf97059cd48e44b65ff4c3648210cb36ed  cache/YQVSHJJFRBZAYBUZWCD6FKPJSRWNVNCP4ARUO4XOW4DQCDA6RNNQ/turbo_cross_entropy_forward_kernel.hsaco
+true 0 2026-12-17T02:42:22.784611757Z
+[[32m20261217 08:47:38[0m][[36mrank-0/6[0m][1m[INFO]     [0m[1mstep=52000 loss=0.5038 mem=24.15/238.77GB peak_mem=127.61GB gnorm=0.3640 step_time=0.42s throughput=76.8253samples/gpu/s elapsed=364.73m eta=472.07m[0m
+[[32m20261217 08:49:01[0m][[36mrank-0/6[0m][1m[INFO]     [0m[1mstep=52200 loss=0.5118 mem=24.15/238.77GB peak_mem=127.61GB gnorm=0.6544 step_time=0.42s throughput=76.8516samples/gpu/s elapsed=366.12m eta=470.52m[0m

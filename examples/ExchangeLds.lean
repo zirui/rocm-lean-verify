@@ -7,7 +7,7 @@ open ExchangeISA RocmLeanVerify
     Address registers have reviewed meanings only inside this exact exchange profile. -/
 def exchangeLds : IO Unit := do
   let mut pc := entryPC
-  for (words, _) in blocks do
+  for words in blocks do
     if let [op, args] := words then
       let opcode := op / 65536
       if opcode == 0xd9be || opcode == 0xd9fe then

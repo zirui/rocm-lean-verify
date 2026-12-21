@@ -1,2 +1,4 @@
 /.lake/
 /.work/
+/.pi/
+__pycache__/

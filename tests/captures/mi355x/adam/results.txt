@@ -1,0 +1,66 @@
+crsuse2-m2m-v3-019
+
+adamw.hsaco.baseline
+p[1024], guard[1025]: [1.3511372804641724, 1.625]
+PASS _adamw_mt_kernel: 1025 updates, unchanged grad and seven guards per buffer; device observation only
+
+adamw.hsaco.device
+p[1024], guard[1025]: [1.453125, 1.625]
+moment bits: ['0x33800001', '0xb3800001', '0x0', '0x1'] wrong= 0
+moment bits: ['0x33800002', '0x33800002', '0x0', '0x0'] wrong= 0
+PASS _adamw_mt_kernel: 1025 updates, unchanged grad and seven guards per buffer; device observation only
+
+high.co.device
+p[1024], guard[1025]: [1.453125, 1.625]
+moment bits: ['0x33800001', '0xc0000001', '0x0', '0x1'] wrong= 256
+
+inclusive.device
+p[1024], guard[1025]: [1.3511372804641724, 1.4673510789871216]
+Mismatched elements: 1 / 1032 (0.1%)
+Greatest absolute difference: 0.15764892101287842 at index (1025,) (up to 2e-07 allowed)
+
+refine.device
+p[1024], guard[1025]: [1.3511372804641724, 1.625]
+Mismatched elements: 256 / 1032 (24.8%)
+Greatest absolute difference: 0.07079080560388507 at index (13,) (up to 2e-07 allowed)
+
+wrong-root.co.baseline
+p[1024], guard[1025]: [0.359375, 1.625]
+Mismatched elements: 257 / 1032 (24.9%)
+Greatest absolute difference: 0.9917622308187732 at index (1024,) (up to 2e-07 allowed)
+ec3cf9a6bfdbbb3d9f0d164646c2dfa33294adc6ee7d45ff4212ff9df072f383  adamw.hsaco
+68dc844091d17a608ec113e610f3fa528714ac74cba9d3faea44be5f92c2c44b  high.co
+11c03b6d81e0f4a671e816bd481eee2497bd36a06ca3b6160e786d5fe2ecd283  inclusive.co
+86bb271b35eafbbcdc7a4bfdb9fa0de4f858b69748983df1138e2a741d9d2b8d  refine.co
+b4a016332020f0565bdcb9fbe83b318f33ed559756bbd8b168c321fcdc652897  wrong-root.co
+1dcaf0d2aa989693ced33a1980b12430bda00c8ae7bdfdae5131e2c8c1544338  final-audit/CPU.sha256
+'AdamAccuracy.from_entry' depends on axioms: [propext, Quot.sound]
+'AdamAccuracy.exact_moments' does not depend on any axioms
+'RocmLeanVerify.Packed.root_eval' depends on axioms: [propext, Quot.sound]
+'AdamAccuracy.loaded_row' depends on axioms: [propext, Quot.sound]
+'AdamAccuracy.certified' depends on axioms: [propext, Quot.sound]
+'AdamAccuracy.regular_inputs' does not depend on any axioms
+'RocmLeanVerify.DivideBound.finite_macro' depends on axioms: [propext, Quot.sound]
+'AdamMath.bad_root' depends on axioms: [propext]
+'AdamAccuracy.reference' depends on axioms: [propext, Quot.sound]
+'AdamMath.parameters' depends on axioms: [propext]
+'AdamMath.bad_refinement' depends on axioms: [propext]
+'AdamMath.parameter_error' depends on axioms: [propext, Quot.sound]
+'AdamInput.setup' depends on axioms: [propext]
+'AdamInput.preserved' depends on axioms: [propext]
+'AdamInput.dispatch' depends on axioms: [propext]
+'AdamInput.tail_control' depends on axioms: [propext]
+'AdamMath.computed' depends on axioms: [propext, Quot.sound]
+'AdamMath.sign_control' depends on axioms: [propext]
+'AdamMath.boundary' does not depend on any axioms
+PASS: proof audit complete; see /shared_nfs/zirui/experiments/rlv-moment-KKW7L2/final-audit/CPU.sha256
+GPU[0]		: GPU use (%): 100
+GPU[1]		: GPU use (%): 100
+GPU[2]		: GPU use (%): 100
+GPU[3]		: GPU use (%): 100
+GPU[4]		: GPU use (%): 100
+GPU[5]		: GPU use (%): 100
+GPU[6]		: GPU use (%): 0
+GPU[7]		: GPU use (%): 0
+GPU[7]		: GPU Memory Allocated (VRAM%): 0
+primus-flux-util-426987-flux-426987-20261216T025742Z-2058

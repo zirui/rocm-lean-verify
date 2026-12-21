@@ -123,4 +123,48 @@ theorem retired_before_reuse (e : Execution Wave ([.issue c, .waitZero c, .barri
   apply published_before_consume e _ w v
   cases c <;> decide
 
+/-- Alternating reads and overwrites on the same slot have the same counter
+class. Project away arithmetic; n counts phases, not instructions or cycles. -/
+def ldsPhases (n : Nat) : List (Event Bool) := List.ofFn fun i : Fin (3*n) =>
+  if i.val%3 = 0 then .issue false else if i.val%3 = 1 then .waitZero false else .barrier
+
+theorem phase_before_next (h : k+1 < n) (e : Execution Wave (ldsPhases n)) (w v : Wave) :
+    e.complete w (3*k) < e.issue v (3*(k+1)) := by
+  apply published_before_consume e _ w v
+  have len : (ldsPhases n).length = 3*n := by simp [ldsPhases]
+  have b : 3*k+2 < (ldsPhases n).length := by omega
+  have z : 3*k+1 < (ldsPhases n).length := by omega
+  refine ⟨by omega, ⟨_, b⟩, ?_, by change 3*k+2 < 3*(k+1); omega, b,
+    ⟨_, z⟩, Nat.lt_succ_self _, Nat.lt_succ_self _, ?_⟩
+  · simp [ldsPhases]
+  · rw [List.getElem?_eq_getElem (show 3*k < (ldsPhases n).length by omega)]
+    simp [ldsPhases, Drains]
+
+/-- Between rendezvous a peer can pause before issue. This witness even
+retires every access before its own wave proceeds; no delayed retirement or
+scheduler starvation is needed. Outside the interval all waves agree again. -/
+theorem overtake {s : List (Event κ)} (slow : Wave → Bool) (w v : Wave)
+    (hw : slow w = false) (hv : slow v = true) (pq : p ≤ q)
+    (noMeet : ∀ i : Fin s.length, p ≤ i.val → i.val ≤ q → s[i] ≠ .barrier) :
+    ∃ e : Execution Wave s, e.complete w q < e.issue v p := by
+  let delay := fun x i => if p ≤ i ∧ (slow x = true ∨ q < i) then 3*q+3 else 0
+  have mono (x) {i j : Nat} (h : i ≤ j) : delay x i ≤ delay x j := by
+    by_cases hi : p ≤ i ∧ (slow x = true ∨ q < i)
+    · have hj := And.intro (Nat.le_trans hi.1 h) (hi.2.imp_right (fun hh => Nat.lt_of_lt_of_le hh h))
+      simp [delay,hi,hj]
+    · simp [delay,hi]
+  refine ⟨{ issue := fun x i => 3*i + delay x i, ret := fun x i => 3*i+delay x i+2,
+            complete := fun x i => 3*i+delay x i+1, issue_return := ?_, issue_complete := ?_,
+            in_wave := ?_, zero := ?_, rendezvous := ?_ }, ?_⟩
+  · intros; omega
+  · intros; omega
+  · intro x i j h _; have := mono x (Nat.le_of_lt h); omega
+  · intro x i j h _; have := mono x (Nat.le_of_lt h); omega
+  · intro x y b hb
+    by_cases lo : p ≤ b.val
+    · have hi : q < b.val := by apply Nat.lt_of_not_ge; intro h; exact noMeet b lo h hb
+      simp [delay,lo,hi]
+    · simp [delay,lo]
+  · simp [delay,hw,hv,pq]; omega
+
 end RocmLeanVerify

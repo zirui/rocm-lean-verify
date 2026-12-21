@@ -1,0 +1,72 @@
+crsuse2-m2m-v3-019
+
+original.hsaco.oracle
+pci=0003:00:04.0 M=N=256 K=512 incorrect=0/65536 tail=intact
+pci=0003:00:04.0 M=N=272 K=512 incorrect=0/73984 tail=intact
+pci=0003:00:04.0 M=N=256 K=640 incorrect=0/65536 tail=intact
+pci=0003:00:04.0 M=N=272 K=640 incorrect=0/73984 tail=intact
+pci=0003:00:04.0 M=N=256 K=1024 incorrect=0/65536 tail=intact
+pci=0003:00:04.0 M=N=272 K=1024 incorrect=0/73984 tail=intact
+
+drain.co.oracle
+pci=0003:00:04.0 M=N=256 K=512 incorrect=0/65536 tail=intact
+pci=0003:00:04.0 M=N=272 K=512 incorrect=0/73984 tail=intact
+pci=0003:00:04.0 M=N=256 K=640 incorrect=0/65536 tail=intact
+pci=0003:00:04.0 M=N=272 K=640 incorrect=0/73984 tail=intact
+pci=0003:00:04.0 M=N=256 K=1024 incorrect=0/65536 tail=intact
+pci=0003:00:04.0 M=N=272 K=1024 incorrect=0/73984 tail=intact
+
+alias.co.oracle
+pci=0003:00:04.0 M=N=256 K=512 incorrect=15872/65536 tail=intact
+pci=0003:00:04.0 M=N=272 K=512 incorrect=16864/73984 tail=intact
+pci=0003:00:04.0 M=N=256 K=640 incorrect=21745/65536 tail=intact
+pci=0003:00:04.0 M=N=272 K=640 incorrect=22939/73984 tail=intact
+pci=0003:00:04.0 M=N=256 K=1024 incorrect=25045/65536 tail=intact
+pci=0003:00:04.0 M=N=272 K=1024 incorrect=26572/73984 tail=intact
+
+war.oracle
+pci=0003:00:04.0 M=N=256 K=512 incorrect=0/65536 tail=intact
+pci=0003:00:04.0 M=N=272 K=512 incorrect=0/73984 tail=intact
+pci=0003:00:04.0 M=N=256 K=640 incorrect=0/65536 tail=intact
+pci=0003:00:04.0 M=N=272 K=640 incorrect=0/73984 tail=intact
+pci=0003:00:04.0 M=N=256 K=1024 incorrect=0/65536 tail=intact
+pci=0003:00:04.0 M=N=272 K=1024 incorrect=0/73984 tail=intact
+
+separate ROCgdb sample (w,cur)
+LIVE 0 0 full EXEC; SGPRs and all 64 lanes in bounds
+LIVE 2 0 full EXEC; SGPRs and all 64 lanes in bounds
+LIVE 3 0 full EXEC; SGPRs and all 64 lanes in bounds
+LIVE 1 0 full EXEC; SGPRs and all 64 lanes in bounds
+LIVE 0 1 full EXEC; SGPRs and all 64 lanes in bounds
+LIVE 2 1 full EXEC; SGPRs and all 64 lanes in bounds
+LIVE 3 1 full EXEC; SGPRs and all 64 lanes in bounds
+LIVE 1 1 full EXEC; SGPRs and all 64 lanes in bounds
+
+sha256
+5ed217632e7a8256d0acf415cd902fa59382e274098ebb880868e01b2eb25f80  /shared_nfs/zirui/experiments/extent-holdout-BKMGLz/original.hsaco
+6e278f54e7cbbe89b528f848a34a47e8732cd4dda1ea682ba7f8e6921484cdec  alias.co
+ac88d07e11b84c2673ec6cc2f1a5ed62489c2bfe1b7aec712dae5dbc0af4abaf  drain.co
+7cba60f375ff2d0e22b15c90afeb856067c1efb68ca32eb6d9879540ca242e30  war.co
+c86c5255c609f609c7ff334bd6f37e5348ad38781debaccd33b0917a07150d93  audited/CPU.sha256
+'RocmLeanVerify.VMWindow.aligned_or' depends on axioms: [propext, Quot.sound]
+'GemmBackedge.exit_bound' depends on axioms: [propext]
+'GemmBackedge.exit_separated' does not depend on any axioms
+'GemmBackedge.backedge' depends on axioms: [propext, Quot.sound]
+'GemmBackedge.trace_bound' depends on axioms: [propext]
+'GemmBackedge.original_gap' depends on axioms: [propext, Quot.sound]
+'GemmBackedge.guarded_war' depends on axioms: [propext, Quot.sound]
+'GemmBackedge.cross_phase' does not depend on any axioms
+'GemmBackedge.misroute' depends on axioms: [propext]
+PASS: proof audit complete; see /shared_nfs/zirui/experiments/rlv-vmcnt-3tz6Dt/audited/CPU.sha256
+
+final occupancy
+GPU[0]		: GPU use (%): 100
+GPU[1]		: GPU use (%): 100
+GPU[2]		: GPU use (%): 100
+GPU[3]		: GPU use (%): 100
+GPU[4]		: GPU use (%): 100
+GPU[5]		: GPU use (%): 100
+GPU[6]		: GPU use (%): 0
+GPU[7]		: GPU use (%): 0
+GPU[7]		: GPU Memory Allocated (VRAM%): 0
+primus-flux-util-426987-flux-426987-20261216T025742Z-2058

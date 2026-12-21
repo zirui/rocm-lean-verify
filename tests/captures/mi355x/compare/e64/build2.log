@@ -1,0 +1,9 @@
+HIP version: 7.15.26333-0000000
+AMD clang version 23.0.0git (https://github.com/ROCm/llvm-project.git 8f497e0992fb7513f7f78a6f6b6f1056c375e961)
+Target: x86_64-unknown-linux-gnu
+Thread model: posix
+InstalledDir: /opt/venv/lib/python3.12/site-packages/_rocm_sdk_devel/lib/llvm/bin
+b4cec73c13b2400c218bcecabd70a50267ef10d1862afb4ca5c5da46a913a798  probe.hsaco
+d0cadf3e7cec1a8e67916284eaeb14758cffd88109ee6b357fc194483c1d092b  inputs.bin
+815545a13148c8b40ac4f51410ea9d558265bc1dab7896f643123633dd36f5cc  oracle.tsv
+815545a13148c8b40ac4f51410ea9d558265bc1dab7896f643123633dd36f5cc  results.tsv

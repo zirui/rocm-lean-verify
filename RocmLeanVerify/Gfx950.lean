@@ -5,6 +5,32 @@ aligned, disjoint allocations. v0 initially holds the local x ID; other VGPRs
 are undefined. Only instruction forms with an explicit rule are accepted. -/
 namespace RocmLeanVerify.Gfx950
 
+/-- Straight-line scalar pointer construction. GETPC reads the address of the
+next instruction. ADD/ADDC here take ordinary SGPR src0 and a literal src1;
+SCC is the carry out of each 32-bit addition. Byte PCs include literal words. -/
+def scalarAddress (pc : Nat) (s : Nat → Option (BitVec 32)) (carry : Option Bool)
+    (pair : Nat) : List Nat → Option Nat
+  | [] => do
+    guard (pair < 101 && pair % 2 == 0)
+    return (← s pair).toNat + 2^32 * (← s (pair+1)).toNat
+  | w :: ws => do
+    let d := w / 65536 % 128
+    guard (d < 102 && w < 2^32)
+    if w &&& 0xff80ffff == 0xbe801c00 && d % 2 == 0 then
+      let addr := pc + 4
+      scalarAddress addr (fun r => if r == d then some (.ofNat 32 addr)
+        else if r == d+1 then some (.ofNat 32 (addr / 2^32)) else s r) carry pair ws
+    else
+      let lit :: rest := ws | none
+      guard (w / 256 % 256 == 255 && w % 256 < 102 && lit < 2^32)
+      let c ← match w / 0x800000 with
+        | 0x100 => some 0  -- s_add_u32
+        | 0x104 => carry.map (fun c => if c then 1 else 0) -- s_addc_u32
+        | _ => none
+      let sum := (← s (w % 256)).toNat + lit + c
+      scalarAddress (pc+8) (fun r => if r == d then some (.ofNat 32 sum) else s r)
+        (some (sum ≥ 2^32)) pair rest
+
 private def operand (pc : Nat) : Option (BitVec 32) → Except Nat (BitVec 32)
   | some x => .ok x | none => .error pc
 

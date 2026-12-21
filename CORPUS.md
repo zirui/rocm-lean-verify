@@ -1,8 +1,12 @@
 # Primus-Turbo gfx950 corpus scan
 
+[Non-JAX whole-tree follow-up](NONJAX.md): source and ELF manifests, measured `tile-entry` eligibility, and two additional numerical counterexamples (cross entropy and sparse MLA).
+
 **Result:** three new reproducible contract violations, in addition to the [previous MXFP8 4 GiB defect](SCAN.md). The broad scan is an **inventory**, not a proof of 1,828 kernels. The independent oracles and single-change controls below, not a count of instructions or failed pytest cases, establish the new findings.
 
 Target: [Primus-Turbo `c64aea793f2c`](https://github.com/AMD-AGI/Primus-Turbo/tree/c64aea793f2cfcaed1bd2d43b4bc3c5afc757be0), MI355X, Crusoe 218, 2026-12-15. Native compiler: ROCm 7.2.0; supplementary builds: `725f5efc888c` ROCm development image. Only GPUs 6/7 were used, with a single visible device per process. The six-card FLUX job was not interrupted. All build patches/controls used scratch copies, not the Primus working tree.
+
+A subsequent [FP4 shuffle proof and MI355X counterexample](COPY.md) uses one of these inventory ELFs to check input-to-output provenance. It is separate from the three contract findings below.
 
 ## Confirmed findings
 

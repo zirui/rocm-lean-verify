@@ -1,0 +1,22 @@
+zirzhang RUNNING crsuse2-m2m-v3-039
+WARNING: AMD GPU device(s) is/are in a low-power state. Check power control/runtime_status
+
+torch.float32 0 loss -0.0 nonfinite_grad 0 matches True
+torch.float32 32768 loss nan nonfinite_grad 32769 matches False
+torch.bfloat16 0 loss -0.0 nonfinite_grad 0 matches True
+torch.bfloat16 32768 loss nan nonfinite_grad 32769 matches False
+f4ce8b53116015e0ee10b3612cfe9638db8390078f5266681780d062587fbbd9  cache/DEZ545LCB3B4CQKNACTNUBFLZESRNYLQ623BEO5R3XJBWVO4FY2Q/turbo_cross_entropy_forward_kernel.hsaco
+a5f9d4e0a8092cd53f268b2adf7e97e9726e3a99dc23bb764ef3230d16394bc9  cache/HHDG7MJBMCGAXNN25QEFJIDS5ESEAKXQ5UIIVN6DT2F5RWBKTPPQ/turbo_cross_entropy_forward_kernel.hsaco
+def60d05e5d3a4089d244a2942a8a4ada1b6a370bf2a69cdcdd74d210e7996ef  cache/RHA4OO7CMZK7JSXDJMR5QQGLOB2BFZOG3XN7AUXQ4R4R2GVBLT5Q/turbo_cross_entropy_backward_kernel.hsaco
+1940461dfe967bc528f4cfb3467ebf58649d6ec217aa17d8aa9a9800fca07443  cache/YZJZQ7LRAPTXNCHQUTUZDA3ESP3TC3DG3MOGIRMMZIN62ZUTHNAQ/turbo_cross_entropy_backward_kernel.hsaco
+true 0 2026-12-17T02:42:22.784611757Z
+WARNING: AMD GPU device(s) is/are in a low-power state. Check power control/runtime_status
+
+GPU[0]		: GPU use (%): 96
+GPU[1]		: GPU use (%): 96
+GPU[2]		: GPU use (%): 98
+GPU[3]		: GPU use (%): 95
+GPU[4]		: GPU use (%): 95
+GPU[5]		: GPU use (%): 98
+GPU[6]		: GPU use (%): 0
+GPU[7]		: GPU use (%): 1

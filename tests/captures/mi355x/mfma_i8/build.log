@@ -1,0 +1,11 @@
+HIP version: 7.15.26333-0000000
+AMD clang version 23.0.0git (https://github.com/ROCm/llvm-project.git 8f497e0992fb7513f7f78a6f6b6f1056c375e961)
+Target: x86_64-unknown-linux-gnu
+Thread model: posix
+InstalledDir: /opt/venv/lib/python3.12/site-packages/_rocm_sdk_devel/lib/llvm/bin
+K=32: 33 complete matrices, 8448 output dwords match
+K=64: 65 complete matrices, 16640 output dwords match
+e82285f4eb9966996ee5f365b1249625747f2a1e934e8785fbb9db7fd06f25db  mfma_i8.hip
+62464be0ed1b31d08519ad74857ccefe043f9aff5695782243f71f9cc40904e6  mat.hsaco
+a7ff2dfff9fc925e274386bcc2c7973c922ab8c43174eaa5d9286cb94b3a3d9e  result32.bin
+15ade91b07c4639562a90870762ba20ee59a1c677498c7257f4fa93af26a9aa3  result64.bin

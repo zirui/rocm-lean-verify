@@ -1,0 +1,9 @@
+HIP version: 7.15.26333-0000000
+AMD clang version 23.0.0git (https://github.com/ROCm/llvm-project.git 8f497e0992fb7513f7f78a6f6b6f1056c375e961)
+Target: x86_64-unknown-linux-gnu
+Thread model: posix
+InstalledDir: /opt/venv/lib/python3.12/site-packages/_rocm_sdk_devel/lib/llvm/bin
+f0f39665d13dd19c48981d51e2c1e342ab5e4deab247c6e455743fcdb7fa156a  scope.hsaco
+fec77284ec323fb3947e74dc2eadb9303cc399297d911bc099db0f7f845aa554  device_scope.hip
+relaxed flag/data 00=2273 01=8209 10=0 11=22286 invalid=0
+release/acquire flag/data 00=191 01=16193 10=0 11=16384 invalid=0

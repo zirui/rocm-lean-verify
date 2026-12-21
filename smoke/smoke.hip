@@ -89,7 +89,10 @@ int main(int argc, char **argv) {
             struct Word { uint32_t words[1]; };
             check<Word>("tile", 64, [&](Word *x, Word *y) { launch(64,x,y); },
                         [](unsigned i) { return 32*(i/32) + (i+16)%32; });
-        } else if (!std::strcmp(entry, "_Z8exchangePK6PacketPS_")) {
+        } else if (!std::strcmp(entry, "transpose2")) {
+            check(entry, 128, [&](Packet *x, Packet *y) { launch(128,x,y); },
+                  [](unsigned i) { return 8*(i%16) + i/16; });
+        } else if (!std::strcmp(entry, "exchange2") || !std::strcmp(entry, "_Z8exchangePK6PacketPS_")) {
             check("exchange-object", 128, [&](Packet *x, Packet *y) { launch(128,x,y); },
                   [](unsigned i) { return i; });
         } else if (!std::strcmp(entry, "mfma")) {

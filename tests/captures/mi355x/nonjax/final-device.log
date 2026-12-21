@@ -1,0 +1,16 @@
+Thu Dec 17 08:57:08 UTC 2026
+crsuse2-m2m-v3-039
+zirzhang RUNNING crsuse2-m2m-v3-039
+/primus-flux-util-431641-flux-431641-20261217T024209Z-2255 true 0 2026-12-17T02:42:22.784611757Z
+GPU[0]		: GPU use (%): 100
+GPU[1]		: GPU use (%): 100
+GPU[2]		: GPU use (%): 100
+GPU[3]		: GPU use (%): 100
+GPU[4]		: GPU use (%): 100
+GPU[5]		: GPU use (%): 100
+GPU[6]		: GPU use (%): 0
+GPU[7]		: GPU use (%): 0
+GPU[7]		: GPU Memory Allocated (VRAM%): 0
+GPU[7]		: PCI Bus: 0003:00:04.0
+[20261217 08:54:36][rank-0/6][INFO]     step=53000 loss=0.5144 mem=24.15/238.77GB peak_mem=127.61GB gnorm=0.3207 step_time=0.42s throughput=76.8292samples/gpu/s elapsed=371.70m eta=465.10m
+[20261217 08:56:10][rank-0/6][INFO]     step=53200 loss=0.5167 mem=24.15/238.77GB peak_mem=127.61GB gnorm=0.3204 step_time=0.47s throughput=68.3452samples/gpu/s elapsed=373.26m eta=521.28m

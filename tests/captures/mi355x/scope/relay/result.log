@@ -1,0 +1,10 @@
+HIP version: 7.15.26333-0000000
+AMD clang version 23.0.0git (https://github.com/ROCm/llvm-project.git 8f497e0992fb7513f7f78a6f6b6f1056c375e961)
+Target: x86_64-unknown-linux-gnu
+Thread model: posix
+InstalledDir: /opt/venv/lib/python3.12/site-packages/_rocm_sdk_devel/lib/llvm/bin
+ef434a22c6dd60af6dbe3c2510bb665b88b0741947ab784639f8264c20e00925  relay.hsaco
+682ed74417eb9a2a85e01035bb453e0c44ca189476c9394f22ee7cc87bb4c5a4  scope_relay.hip
+relay=overwrite triples=6144 acquired-final fresh=6144 stale=0 invalid=0
+relay=add triples=6144 acquired-final fresh=6144 stale=0 invalid=0
+system coherent mapped GPU->host payload fresh=64/64, on-device host ack=64/64

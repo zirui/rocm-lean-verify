@@ -1,5 +1,5 @@
-"""At a gfx950 kernel's entry, sample the first eight b128 sites or explicit
-LDS_OFFSETS. Each result describes the first wave hitting that PC only."""
+"""Sample b128 sites: first eight, LDS_OFFSETS=all, or explicit byte offsets.
+Each result describes the first wave hitting that PC only."""
 import gdb
 import json
 import os
@@ -8,11 +8,13 @@ import re
 entry = int(gdb.parse_and_eval('$pc'))
 listing = gdb.execute('disassemble', to_string=True)
 ops = {int(pc,16): op for pc,op in re.findall(r'^\s*(?:=>\s*)?(0x[\da-f]+)\s+<[^\n]*?>:\s+(ds_\w+)', listing, re.M)}
-if os.environ.get('LDS_OFFSETS'):
-    sites = {entry + int(s,0) for s in os.environ['LDS_OFFSETS'].split(',')}
+selection = os.environ.get('LDS_OFFSETS', '')
+if selection and selection != 'all':
+    sites = {entry + int(s,0) for s in selection.split(',')}
     if not sites <= ops.keys(): raise gdb.GdbError('offset is not a DS instruction in this entry')
 else:
-    sites = set([pc for pc,op in ops.items() if op in ('ds_read_b128','ds_write_b128')][:8])
+    b128 = [pc for pc,op in ops.items() if op in ('ds_read_b128','ds_write_b128')]
+    sites = set(b128 if selection == 'all' else b128[:8])
 print(f'DS inventory={len(ops)} selected={len(sites)}')
 for pc in sites:
     gdb.Breakpoint(f'*{pc:#x}', temporary=True)
